@@ -138,7 +138,7 @@
       `<div class="wrap">` +
       `<h2>Zin om samen iets te maken?</h2>` +
       `<a class="voet-mail" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` +
-      `<div class="voet-onder"><span id="jaarklik">${esc(S.naam)}, ${new Date().getFullYear()}</span>` +
+      `<div class="voet-onder"><span>${esc(S.naam)}, ${new Date().getFullYear()}</span>` +
       (links.length
         ? `<ul>${links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>`
         : "") +
@@ -254,10 +254,7 @@
       document.title = `Project niet gevonden | ${S.naam}`;
       root.innerHTML =
         `<h1>Dit project bestaat niet (meer)</h1>` +
-        `<p class="lead"><a href="projecten.html">Bekijk alle projecten</a></p>` +
-        `<button type="button" class="knop" id="snake-cta">Speel ondertussen een potje Snake</button>`;
-      const btn = $("#snake-cta");
-      if (btn) btn.addEventListener("click", () => window.openSnake && window.openSnake());
+        `<p class="lead"><a href="projecten.html">Bekijk alle projecten</a></p>`;
       return;
     }
 

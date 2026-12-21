@@ -19,8 +19,8 @@
 window.SITE = {
   naam: "Annabel",
   volledigeNaam: "Annabel Smeulders", // staat naast het logo in de header
-  logo: "assets/logo.png", // laat leeg ("") om alleen je naam te tonen
-  kop: "DIGITAL DESIGNER &\nCREATIVE DEVELOPER", // \n = nieuwe regel
+  logo: "", // bv. "assets/logo.png" — laat leeg ("") om alleen je naam te tonen
+  kop: "Digital designer &\ncreative developer", // \n = nieuwe regel
   intro:
     "Ik ben Annabel, student Experience Design aan Thomas More in Mechelen. Ik werk in Figma en Webflow, maar ik schrijf ook zelf de code: van websites en apps tot 3D-werelden en data-visualisaties.",
 
