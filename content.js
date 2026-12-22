@@ -307,6 +307,42 @@ window.PROJECTS = [
   },
 
   {
+    slug: "foodcart",
+    titel: "Lemonade foodcart",
+    lijn: "Een 3D-project waarin ik een eigen foodcart ontwierp en volledig uitwerkte in Blender, van eerste concept tot finale render.",
+    categorie: ["3D en games"],
+    jaar: "", // TODO: bv. "2025-2026"
+    rol: "Concept, 3D-modellering en render",
+    context: "", // TODO: bv. het vak of de opdracht
+    tools: ["Blender"],
+    kleur: "geel",
+    patroon: "strepen",
+    cover: "assets/projecten/foodcart.jpg",
+    coverAlt: "Render van een witte lemonade-kar met een geel-wit gestreept dak, bakken vol citroenen, een houten wiel en een hangplant ernaast.",
+    opdracht:
+      "Voor deze opdracht moest ik een eigen foodcart ontwerpen en uitwerken in 3D. Ik begon dus niet vanuit een bestaand model, maar moest zelf nadenken over de vorm, stijl en uitstraling van de cart.\n\nDe uitdaging zat voor mij vooral in het combineren van het technische 3D-werk met de visuele kant. Het model moest kloppen, maar de uiteindelijke render moest ook een duidelijke sfeer en eigen uitstraling hebben.",
+    aanpak: [
+      {
+        titel: "Inspiratie en sfeer",
+        tekst: "Ik verzamelde inspiratie en bepaalde welke uitstraling mijn foodcart moest krijgen.",
+      },
+    ],
+    beelden: [
+      {
+        src: "assets/projecten/foodcart-moodboard.jpg",
+        alt: "Moodboard met foto's van lemonadekraampjes, citroenen, geel-wit gestreepte luifels en rietjes, het lettertype Franklin Gothic Demi en een kleurenpalet van olijfgroen, geel, crème, grijsblauw en donkerblauw.",
+        bijschrift: "Moodboard: sfeer, lettertype en kleurenpalet",
+      },
+      {
+        src: "assets/projecten/foodcart-toonbank.jpg",
+        alt: "Close-up van de toonbank met een citruspers, een kassa, een pot rietjes, bekers met deksel, losse citroenen en een snijplank.",
+        bijschrift: "Detail van de toonbank",
+      },
+    ],
+    beeldenGroot: true,
+  },
+
+  {
     slug: "ba-app",
     titel: "Busleyden Atheneum",
     lijn: "Een nieuwe website voor Busleyden Atheneum, met daarnaast een mobiele school-app die op het Webflow CMS draait.",
