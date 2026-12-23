@@ -156,9 +156,18 @@ body[data-pagina="home"] .kop {
   text-transform: capitalize;
 }
 .logo img {
-  width: 36px;
+  width: auto;
   height: 36px;
-  object-fit: contain;
+}
+/* Met logo: naam op twee regels ernaast, zoals in het ontwerp. */
+.logo img + span {
+  max-width: min-content;
+  font: 400 0.95rem/1.15 var(--tekst);
+  letter-spacing: 0;
+  white-space: normal;
+}
+.logo:has(img) {
+  gap: 0.9rem;
 }
 .logo span,
 .menu a {

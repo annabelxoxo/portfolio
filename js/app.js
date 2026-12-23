@@ -115,7 +115,7 @@
     kop.className = "kop wrap";
     kop.innerHTML =
       `<a class="logo" href="index.html" aria-label="${esc(S.volledigeNaam || S.naam)}, naar de startpagina">` +
-      (S.logo ? `<img src="${esc(S.logo)}" alt="" width="44" height="44">` : "") +
+      (S.logo ? `<img src="${esc(S.logo)}" alt="" width="364" height="210">` : "") +
       `<span>${esc((S.volledigeNaam || S.naam).toLowerCase())}</span></a>` +
       `<nav class="menu" aria-label="Hoofdmenu">` +
       menu
