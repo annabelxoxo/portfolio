@@ -138,7 +138,8 @@
       `<div class="wrap">` +
       `<h2>Zin om samen iets te maken?</h2>` +
       `<a class="voet-mail" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` +
-      `<div class="voet-onder"><span>${esc(S.naam)}, ${new Date().getFullYear()}</span>` +
+      `<div class="voet-onder"><span>${esc(S.naam)}, ${new Date().getFullYear()}` +
+      ` · <button type="button" class="voet-cookies" data-cookievoorkeuren>Cookievoorkeuren</button></span>` +
       (links.length
         ? `<ul>${links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>`
         : "") +
