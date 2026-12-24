@@ -1100,6 +1100,11 @@ button.knop::after {
 }
 
 @media (max-width: 720px) {
+  /* Op gsm alleen het A/S-monogram, anders botst de naam met het menu.
+     De link heeft een aria-label, dus schermlezers horen de naam nog. */
+  .logo img + span {
+    display: none;
+  }
   .menu {
     gap: 1.1rem;
   }
