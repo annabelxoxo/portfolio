@@ -77,7 +77,7 @@
     banner.hidden = true;
     banner.innerHTML =
       `<p class="cookiebanner-tekst"><strong>Mag ik meten hoe je deze site gebruikt?</strong> ` +
-      `Met cookies van Google Analytics zie ik welke pagina's bezocht worden, zodat ik mijn portfolio kan verbeteren. ` +
+      `Met cookies van Google Analytics en Microsoft Clarity zie ik welke pagina's bezocht worden en hoe bezoekers klikken en scrollen, zodat ik mijn portfolio kan verbeteren. ` +
       `Je kunt je keuze altijd aanpassen via "Cookievoorkeuren" onderaan de pagina.</p>` +
       `<div class="cookiebanner-knoppen">` +
       `<button type="button" class="cookiebanner-knop" data-keuze="ja">Accepteren</button>` +
