@@ -125,16 +125,16 @@ window.PROJECTS = [
     lijn: "Een website voor Club Coco, een nieuwe zaak in Kapellen met specialty coffee, ontbijt en lunch.",
     categorie: ["Websites"],
     jaar: "2026",
-    rol: "", // TODO: wat deed je precies? bv. "Design en development"
+    rol: "Design, development en klantcontact",
     context: "Voor de nieuwe zaak van een vriendin in Kapellen",
-    tools: [], // TODO: waarmee is de site gebouwd?
+    tools: ["PHP", "HTML", "CSS", "SQL", "Claude.ai"],
     kleur: "roze",
     patroon: "bogen",
     cover: "assets/projecten/club-coco.png",
-    coverAlt: "Startpagina van de Club Coco-site: het lila logo op een achtergrond van koffiebonen, met de kop 'Specialty coffee, ontbijt en lunch' en de knoppen 'Kom langs' en 'Bekijk de kaart'.",
+    coverAlt: "Startpagina van de Club Coco-site: het lila logo op een bordeaux achtergrond, met de kop 'Specialty coffee, ontbijt en lunch' en de knoppen 'Kom langs' en 'Bekijk de kaart'. Rechts een foto van de bordeaux muur met het logo erop.",
     uitgelicht: true,
     opdracht:
-      "Club Coco is een nieuwe zaak in Kapellen, van een vriendin van mij, met specialty coffee, ontbijt en lunch. De website moet tonen wat ze doen en mensen goesting geven om langs te komen.",
+      "Club Coco is een nieuwe zaak in Kapellen, van een vriendin van mij, met specialty coffee, ontbijt en lunch. De website moet tonen wat ze doen en mensen goesting geven om langs te komen. Ik deed alles zelf: in meetings met haar verzamelde ik wat ze wilde, daarna ontwierp en bouwde ik de site.",
     aanpak: [
       {
         titel: "De sfeer van de zaak",
@@ -153,8 +153,10 @@ window.PROJECTS = [
       },
     ],
     beelden: [
-      { src: "assets/projecten/club-coco-kaart.png", alt: "De kaart op desktop: drie foto's van ontbijt, koffie en huisgemaakte buns, met daaronder de eerste categorieën en prijzen.", bijschrift: "De kaart" },
-      { src: "assets/projecten/club-coco-fotos.png", alt: "De fotopagina op desktop: een raster met foto's van de toog, het raam met schapenvachten en de kaart van Club Coco.", bijschrift: "Een kijkje binnen" },
+      { src: "assets/projecten/club-coco-verhaal.png", alt: "Het verhaal van Club Coco op desktop: links een foto van de zaak met stalen tafeltjes en houten stoelen, rechts de kop 'Welkom bij de club' met tekst en labels als Specialty coffee, Ontbijt en Lunch.", bijschrift: "Ons verhaal" },
+      { src: "assets/projecten/club-coco-kaart.png", alt: "De kaart op desktop: een getekende krokodil naast de kop 'De kaart', met drie foto's van ontbijt, koffie en huisgemaakte buns.", bijschrift: "De kaart" },
+      { src: "assets/projecten/club-coco-kaart-volledig.png", alt: "De volledige kaart op desktop in drie kolommen: koffie, thee, frisdranken, huisgemaakte ice tea en lemonades, cava en wijn, met prijzen en een hartje bij de favorieten.", bijschrift: "De volledige kaart met prijzen" },
+      { src: "assets/projecten/club-coco-fotos.png", alt: "De fotopagina op desktop: een raster met foto's van de toog met het logo, het raam met schapenvachten en de kaart op een stalen tafeltje.", bijschrift: "Een kijkje binnen" },
       { src: "assets/projecten/club-coco-mobiel-home.png", alt: "De startpagina op een smartphone, met het logo en de knoppen 'Kom langs' en 'Bekijk de kaart'.", bijschrift: "Startpagina op mobiel" },
       { src: "assets/projecten/club-coco-mobiel-kaart.png", alt: "De kaart op een smartphone: een rij foto's om door te swipen, met daaronder de koffies en hun prijzen.", bijschrift: "De kaart op mobiel" },
       { src: "assets/projecten/club-coco-mobiel-fotos.png", alt: "De foto's op een smartphone: een grote foto van de toog met daaronder twee kleinere foto's naast elkaar.", bijschrift: "Foto's op mobiel" },
