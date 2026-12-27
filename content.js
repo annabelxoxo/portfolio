@@ -38,7 +38,7 @@ window.SITE = {
     { label: "GitHub", url: "" },
     { label: "Instagram", url: "" },
   ],
-  cv: "", // bv. "assets/cv-annabel.pdf"
+  cv: "assets/cv-annabel-smeulders.pdf",
 
   over: {
     foto: "assets/annabel-over-mij.jpg", // laat leeg ("") als je geen foto wil
