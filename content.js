@@ -34,7 +34,7 @@ window.SITE = {
   // TODO: vervang door je eigen gegevens
   email: "info@annabelsmeulders.be",
   links: [
-    { label: "LinkedIn", url: "" }, // bv. "https://www.linkedin.com/in/jouwnaam"
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/annabel-smeulders-8a6a19326/" },
     { label: "GitHub", url: "" },
     { label: "Instagram", url: "" },
   ],
