@@ -31,7 +31,6 @@ window.SITE = {
   beschrijving:
     "Portfolio van Annabel, student Experience Design in Mechelen. Websites, apps, Unity en 3D, data-visualisatie en meer.",
 
-  // TODO: vervang door je eigen gegevens
   email: "info@annabelsmeulders.be",
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/annabel-smeulders-8a6a19326/" },
