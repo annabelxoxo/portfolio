@@ -470,6 +470,57 @@ window.PROJECTS = [
     links: [],
   },
   {
+    slug: "annabel-core",
+    titel: "Annabel Core",
+    lijn: "Een website die voelt als mijn ADHD-brein: druk, kleurrijk en vol zijpaadjes.",
+    categorie: ["Websites"],
+    jaar: "2026",
+    rol: "Concept, content, design en development",
+    context: "Persoonlijk project",
+    tools: ["HTML", "CSS", "JavaScript", "PHP", "Visual Studio Code", "XAMPP", "Git en GitHub", "Claude Code (AI)", "FileZilla", "InfinityFree"],
+    kleur: "geel",
+    patroon: "bogen",
+    cover: "assets/projecten/annabel-core.jpg",
+    coverAlt: "Startpagina van Annabel Core: de titel ANNABEL CORE in dikke gele letters op een foto van een groene berghelling, met drie knoppen: Enter the Meadow, Accept a Side Quest en Visit the Moo Temple. Bovenaan een geel menu met een geschulpte rand, rechtsonder een roze muziekspeler.",
+    opdracht:
+      "Deze opdracht gaf ik mezelf. Ik wilde een 'me-core' website maken, gewoon voor het plezier, die uitstraalt hoe mijn ADHD-brein werkt. Geen strak cv, maar een plek waar je rondklikt, afgeleid raakt en telkens iets nieuws ontdekt.",
+    aanpak: [
+      {
+        titel: "Concept en sfeer",
+        tekst: "Ik bedacht het concept en de sfeer: een wei vol koeien, felle kleuren en droge humor.",
+      },
+      {
+        titel: "Mijn eigen inhoud",
+        tekst: "Ik verzamelde de inhoud zelf: mijn eigen teksten, foto's, schetsen en gelezen boeken.",
+      },
+      {
+        titel: "Veel om te ontdekken",
+        tekst:
+          "De site heeft onder andere een interactieve wei, een koeientempel, een dagboek dat je kunt doorbladeren, een snake-spelletje, een muziekspeler en een boekenkast. In het werkende gastenboek kunnen bezoekers een bericht achterlaten.",
+      },
+      {
+        titel: "Op je gsm en online",
+        tekst: "Ik maakte de site geschikt voor gsm en zette hem zelf online.",
+      },
+      {
+        titel: "Samenwerken met AI",
+        tekst:
+          "Voor de uitwerking werkte ik samen met AI. Ik bepaalde de richting, gaf feedback en stuurde bij tot het echt als mij voelde.",
+      },
+    ],
+    beelden: [
+      { src: "assets/projecten/annabel-core-wei.png", alt: "The Meadow: een getekende wei met heuvels, bloemen, een serre, wolken en een zon. Een koe zegt 'Moo. Tap me for wisdom.' Bovenaan staat 'Plant something. Talk to the cow. Tap the sun.'", bijschrift: "De interactieve wei" },
+      { src: "assets/projecten/annabel-core-koeientempel.jpg", alt: "Moo Temple: een grote foto van een Schotse hooglander met de titel MOO TEMPLE en de tekst 'Welcome to the sacred grounds of bovine bliss.' Daaronder een wit vlak met zwarte koeienvlekken.", bijschrift: "De koeientempel" },
+      { src: "assets/projecten/annabel-core-dagboek.png", alt: "Het dagboek: een rood boekje met de titel 'A Field Guide to Annabel' en 'Please do not tap the glass', met pijlen om te bladeren, op een geel geruit tafelkleed. Onderaan knoppen naar Annabels profielen online.", bijschrift: "Een dagboek om door te bladeren" },
+      { src: "assets/projecten/annabel-core-gastenboek.png", alt: "Het gastenboek op een groene achtergrond: een formulier met naam en bericht, de melding 'Moo! Your message is up' en daaronder een eerste bericht.", bijschrift: "Een werkend gastenboek" },
+      { src: "assets/projecten/annabel-core-galerij.jpg", alt: "Gallery: foto's van vrienden, feestjes en selfies in polaroidkaders op een lichtblauwe achtergrond, met grappige bijschriften.", bijschrift: "Galerij" },
+      { src: "assets/projecten/annabel-core-over-mij.png", alt: "About Me op een roze achtergrond: een polaroid van Annabel naast een 'character sheet' met onder meer Class, Fuel, Colour (Yellow. Obviously.), Companion en Natural enemy.", bijschrift: "Over mij als character sheet" },
+      { src: "assets/projecten/annabel-core-schetsboek.jpg", alt: "Sketchbook op een lila ruitjesachtergrond: foto's van schetsen en schilderijen in polaroidkaders, zoals een lieveheersbeestje, een ronde Batman en een vrouw in het blauw.", bijschrift: "Schetsboek" },
+    ],
+    resultaat: "Een speelse site waarop je mij leert kennen door rond te dwalen. Verdwalen mag, dat is net de bedoeling.",
+    links: [{ label: "Bekijk de site", url: "https://annabelcore.great-site.net/" }],
+  },
+  {
     slug: "project-next",
     titel: "Project NEXT",
     lijn: "Een UX-project en website voor een jeugdorganisatie in Mechelen.",
