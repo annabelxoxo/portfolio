@@ -6,6 +6,9 @@
    Je hoeft geen HTML of CSS aan te raken om tekst, links of projecten te
    wijzigen — dat gebeurt allemaal hier.
 
+   De Engelse vertaling staat in content-en.js. Pas je hier een tekst aan,
+   pas hem daar dan ook aan (anders toont de Engelse site de Nederlandse tekst).
+
    Twee delen:
    - SITE      → je naam, intro, rollen/badges, contact en "Over mij"
    - PROJECTS  → al je projecten. Kopieer een blok om er eentje bij te maken.
@@ -38,6 +41,11 @@ window.SITE = {
     { label: "Instagram", url: "" },
   ],
   cv: "assets/cv-annabel-smeulders.pdf",
+
+  // Nieuwsbrief via MailerLite: plak hier de action-link van je formulier,
+  // bv. "https://assets.mailerlite.com/jsonp/123456/forms/987654321/subscribe".
+  // Leeg laten ("") = geen pop-up en geen knop "Nieuwsbrief" in de voet.
+  nieuwsbrief: "https://assets.mailerlite.com/jsonp/2723106/forms/208137187234940089/subscribe",
 
   over: {
     foto: "assets/annabel-over-mij.jpg", // laat leeg ("") als je geen foto wil

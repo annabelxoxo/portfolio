@@ -11,6 +11,7 @@
   "use strict";
 
   const SLEUTEL = "cookiekeuze";
+  const T = window.T || ((k) => k); // teksten in de gekozen taal (js/taal.js)
   let toestemmingGegeven = false; // zodat het event maar één keer per pagina vertrekt
   let banner = null;
 
@@ -69,19 +70,20 @@
 
   /* ---------- De banner ---------- */
 
+  const esc = (x) =>
+    String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
   function maakBanner() {
     banner = document.createElement("section");
     banner.className = "cookiebanner";
-    banner.setAttribute("aria-label", "Cookievoorkeuren");
+    banner.setAttribute("aria-label", T("cookie.label"));
     banner.tabIndex = -1;
     banner.hidden = true;
     banner.innerHTML =
-      `<p class="cookiebanner-tekst"><strong>Mag ik meten hoe je deze site gebruikt?</strong> ` +
-      `Met cookies van Google Analytics en Microsoft Clarity zie ik welke pagina's bezocht worden en hoe bezoekers klikken en scrollen, zodat ik mijn portfolio kan verbeteren. ` +
-      `Je kunt je keuze altijd aanpassen via "Cookievoorkeuren" onderaan de pagina.</p>` +
+      `<p class="cookiebanner-tekst"><strong>${esc(T("cookie.kop"))}</strong> ${esc(T("cookie.tekst"))}</p>` +
       `<div class="cookiebanner-knoppen">` +
-      `<button type="button" class="cookiebanner-knop" data-keuze="ja">Accepteren</button>` +
-      `<button type="button" class="cookiebanner-knop" data-keuze="nee">Weigeren</button>` +
+      `<button type="button" class="cookiebanner-knop" data-keuze="ja">${esc(T("cookie.ja"))}</button>` +
+      `<button type="button" class="cookiebanner-knop" data-keuze="nee">${esc(T("cookie.nee"))}</button>` +
       `</div>`;
 
     banner.addEventListener("click", (e) => {

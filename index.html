@@ -47,10 +47,10 @@
         <h1 id="kop"></h1>
         <p class="intro" id="intro"></p>
         <ul class="rollen" id="rollen"></ul>
-        <a class="hero-cta" href="#werk">Ontdek mijn werk <span aria-hidden="true">↘</span></a>
+        <a class="hero-cta" href="#werk"><span data-t="home.cta">Ontdek mijn werk</span> <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="hero-portret">
-        <img class="hero-foto" src="assets/annabel-over-mij.jpg" alt="Annabel lachend buiten in de zon">
+        <img class="hero-foto" src="assets/annabel-over-mij.jpg" alt="Annabel lachend buiten in de zon" data-t-alt="home.foto">
         <figcaption><span>Annabel Smeulders</span><span>Mechelen, 2026</span></figcaption>
       </figure>
     </div>
@@ -59,25 +59,28 @@
   <section class="wrap werk-home" id="werk" aria-labelledby="werk-kop">
     <div class="werk-heading">
       <div>
-        <p class="werk-overline">Geselecteerd werk, 2025–2026</p>
-        <h2 id="werk-kop">Projecten</h2>
+        <p class="werk-overline" data-t="home.overline">Geselecteerd werk, 2025–2026</p>
+        <h2 id="werk-kop" data-t="home.projecten">Projecten</h2>
       </div>
-      <a class="meer" href="projecten.html">Alle projecten <span aria-hidden="true">↗</span></a>
+      <a class="meer" href="projecten.html"><span data-t="home.alle">Alle projecten</span> <span aria-hidden="true">↗</span></a>
     </div>
     <ul class="lijst" id="uitgelicht"></ul>
   </section>
 
   <section class="wrap duo">
-    <h2>Over mij</h2>
+    <h2 data-t="home.over">Over mij</h2>
     <div>
       <p id="over-tekst"></p>
-      <a class="meer" href="over-mij.html">Meer over mij</a>
+      <a class="meer" href="over-mij.html" data-t="home.meer">Meer over mij</a>
     </div>
   </section>
 </main>
 <noscript><p class="wrap">Deze site heeft JavaScript nodig om de projecten te tonen. Zet JavaScript aan of mail me via de knop onderaan.</p></noscript>
 <script src="content.js"></script>
+<script src="content-en.js"></script>
+<script src="js/taal.js"></script>
 <script src="js/app.js"></script>
 <script src="js/cookies.js"></script>
+<script src="js/nieuwsbrief.js"></script>
 </body>
 </html>

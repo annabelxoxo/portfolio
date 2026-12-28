@@ -9,6 +9,7 @@
   "use strict";
 
   const S = window.SITE;
+  const T = window.T; // vaste teksten in de gekozen taal (zie js/taal.js)
   const ALLE = window.PROJECTS.filter((p) => !p.verborgen);
   const PROJECTEN = ALLE.filter((p) => !p.klein);
   const KLEIN = ALLE.filter((p) => p.klein);
@@ -101,45 +102,49 @@
 
   function chrome() {
     const menu = [
-      ["Projecten", "projecten.html", "projecten"],
-      ["Over mij", "over-mij.html", "over"],
-      ["Contact", "contact.html", "contact"],
+      [T("menu.projecten"), "projecten.html", "projecten"],
+      [T("menu.over"), "over-mij.html", "over"],
+      [T("menu.contact"), "contact.html", "contact"],
     ];
 
     const skip = document.createElement("a");
     skip.className = "skip";
     skip.href = "#main";
-    skip.textContent = "Naar de inhoud";
+    skip.textContent = T("skip");
 
     const kop = document.createElement("header");
     kop.className = "kop wrap";
     kop.innerHTML =
-      `<a class="logo" href="index.html" aria-label="${esc(S.volledigeNaam || S.naam)}, naar de startpagina">` +
+      `<a class="logo" href="index.html" aria-label="${esc(T("logo.label", S.volledigeNaam || S.naam))}">` +
       (S.logo ? `<img src="${esc(S.logo)}" alt="" width="364" height="210">` : "") +
       `<span>${esc((S.volledigeNaam || S.naam).toLowerCase())}</span></a>` +
-      `<nav class="menu" aria-label="Hoofdmenu">` +
+      `<nav class="menu" aria-label="${esc(T("menu.label"))}">` +
       menu
         .map(([tekst, href, sleutel]) => {
           const actief = PAGINA === sleutel || (PAGINA === "project" && sleutel === "projecten");
           return `<a href="${href}"${actief ? ' aria-current="page"' : ""}>${tekst}</a>`;
         })
         .join("") +
+      `<button type="button" class="taalknop" lang="${T("taal.ander").toLowerCase()}" aria-label="${esc(T("taal.label"))}" data-taalwissel>${T("taal.ander")}</button>` +
       `</nav>`;
 
+    $("[data-taalwissel]", kop).addEventListener("click", () => window.wisselTaal());
     document.body.prepend(kop);
     document.body.prepend(skip);
 
     const links = S.links.filter((l) => l.url);
-    if (S.cv) links.push({ label: "CV", url: S.cv });
+    if (S.cv) links.push({ label: T("cv"), url: S.cv });
 
     const voet = document.createElement("footer");
     voet.className = "voet";
     voet.innerHTML =
       `<div class="wrap">` +
-      `<h2>Zin om samen iets te maken?</h2>` +
+      `<h2>${esc(T("voet.kop"))}</h2>` +
       `<a class="voet-mail" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` +
       `<div class="voet-onder"><span>${esc(S.naam)}, ${new Date().getFullYear()}` +
-      ` · <button type="button" class="voet-cookies" data-cookievoorkeuren>Cookievoorkeuren</button></span>` +
+      ` · <button type="button" class="voet-cookies" data-cookievoorkeuren>${esc(T("voet.cookies"))}</button>` +
+      (S.nieuwsbrief ? ` · <button type="button" class="voet-cookies" data-nieuwsbrief>${esc(T("voet.nieuwsbrief"))}</button>` : "") +
+      `</span>` +
       (links.length
         ? `<ul>${links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>`
         : "") +
@@ -211,14 +216,14 @@
     const lijst = $("#projectlijst");
     const teller = $("#teller");
 
-    filters.innerHTML = [["", "Alles"], ...cats.map((c) => [c, c])]
+    filters.innerHTML = [["", T("filter.alles")], ...cats.map((c) => [c, c])]
       .map(([waarde, tekst]) => `<button type="button" class="chip" data-cat="${esc(waarde)}" aria-pressed="false">${esc(tekst)}</button>`)
       .join("");
 
     function teken() {
       const zichtbaar = PROJECTEN.filter((p) => !actief || p.categorie.includes(actief));
       lijst.innerHTML = zichtbaar.map(rij).join("");
-      teller.textContent = `${zichtbaar.length} ${zichtbaar.length === 1 ? "project" : "projecten"}${actief ? ` in ${actief}` : ""}`;
+      teller.textContent = T("teller", zichtbaar.length, actief);
       filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.cat || null) === actief)));
     }
 
@@ -252,10 +257,10 @@
     const root = $("#project");
 
     if (i < 0) {
-      document.title = `Project niet gevonden | ${S.naam}`;
+      document.title = `${T("nietgevonden.titel")} | ${S.naam}`;
       root.innerHTML =
-        `<h1>Dit project bestaat niet (meer)</h1>` +
-        `<p class="lead"><a href="projecten.html">Bekijk alle projecten</a></p>`;
+        `<h1>${esc(T("nietgevonden.kop"))}</h1>` +
+        `<p class="lead"><a href="projecten.html">${esc(T("nietgevonden.link"))}</a></p>`;
       return;
     }
 
@@ -265,11 +270,11 @@
     if (desc) desc.setAttribute("content", p.lijn);
 
     const meta = [
-      ["Rol", p.rol],
-      ["Context", p.context],
-      ["Jaar", p.jaar],
-      ["Tools", (p.tools || []).join(", ")],
-      ["Team", (p.team || []).join(", ")],
+      [T("meta.rol"), p.rol],
+      [T("meta.context"), p.context],
+      [T("meta.jaar"), p.jaar],
+      [T("meta.tools"), (p.tools || []).join(", ")],
+      [T("meta.team"), (p.team || []).join(", ")],
     ].filter(([, waarde]) => waarde);
 
     const links = (p.links || []).filter((l) => l.url);
@@ -284,30 +289,30 @@
           `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy">${b.bijschrift ? `<figcaption>${esc(b.bijschrift)}</figcaption>` : ""}</figure>`
       )
       .join("");
-    const video = p.video ? `<div class="video"><iframe src="${esc(p.video)}" title="Video over ${esc(p.titel)}" loading="lazy" allowfullscreen></iframe></div>` : "";
-    const media = video || beelden ? `<section class="sectie"><h2>Zo ziet het eruit</h2><div class="media${p.beeldenGroot ? " media-groot" : ""}">${video}${beelden}</div></section>` : "";
+    const video = p.video ? `<div class="video"><iframe src="${esc(p.video)}" title="${esc(T("video.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div>` : "";
+    const media = video || beelden ? `<section class="sectie"><h2>${esc(T("sectie.media"))}</h2><div class="media${p.beeldenGroot ? " media-groot" : ""}">${video}${beelden}</div></section>` : "";
 
     // Klikbaar Figma-prototype. Standaard in gsm-formaat; met prototypeSoort: "website" op volle breedte.
     const prototype = p.prototype
-      ? `<section class="sectie"><h2>Klikbaar prototype</h2><div class="prototype${p.prototypeSoort === "website" ? " prototype-website" : ""}"><iframe src="${esc(p.prototype)}" title="Klikbaar prototype van ${esc(p.titel)}" loading="lazy" allowfullscreen></iframe></div></section>`
+      ? `<section class="sectie"><h2>${esc(T("sectie.prototype"))}</h2><div class="prototype${p.prototypeSoort === "website" ? " prototype-website" : ""}"><iframe src="${esc(p.prototype)}" title="${esc(T("prototype.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div></section>`
       : "";
 
     const volgende = PROJECTEN.length > 1 ? PROJECTEN[(i + 1) % PROJECTEN.length] : null;
 
     root.innerHTML =
-      `<a class="terug" href="projecten.html">Alle projecten</a>` +
+      `<a class="terug" href="projecten.html">${esc(T("terug"))}</a>` +
       `<h1>${esc(p.titel)}</h1>` +
       `<p class="lead">${esc(p.lijn)}</p>` +
       (links.length ? `<div class="knoppen">${links.map((l) => `<a class="knop" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : "") +
       (meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "") +
       `<div class="cover">${cover(p, false)}</div>` +
       prototype +
-      sectie("De opdracht", p.opdracht ? alineas(p.opdracht) : "") +
-      sectie("Wat ik gedaan heb", aanpak) +
+      sectie(T("sectie.opdracht"), p.opdracht ? alineas(p.opdracht) : "") +
+      sectie(T("sectie.aanpak"), aanpak) +
       media +
-      sectie("Resultaat", p.resultaat ? alineas(p.resultaat) : "") +
-      sectie("Wat ik geleerd heb", p.leerpunten && p.leerpunten.length ? `<ul>${p.leerpunten.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "") +
-      (volgende ? `<aside class="volgende"><p>Volgend project</p><ul class="lijst" id="volgende">${rij(volgende)}</ul></aside>` : "");
+      sectie(T("sectie.resultaat"), p.resultaat ? alineas(p.resultaat) : "") +
+      sectie(T("sectie.geleerd"), p.leerpunten && p.leerpunten.length ? `<ul>${p.leerpunten.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "") +
+      (volgende ? `<aside class="volgende"><p>${esc(T("volgende"))}</p><ul class="lijst" id="volgende">${rij(volgende)}</ul></aside>` : "");
 
   }
 
@@ -328,7 +333,7 @@
       if (sectie) sectie.remove();
       return;
     }
-    $("#persoon-kop").textContent = p.titel || "De persoon achter alles";
+    $("#persoon-kop").textContent = p.titel || T("persoon.titel");
     if (p.intro) $("#persoon-intro").textContent = p.intro;
     else $("#persoon-intro").remove();
     $("#persoon-blokken").innerHTML = p.blokken
@@ -349,7 +354,7 @@
     mail.href = `mailto:${S.email}`;
     mail.textContent = S.email;
     const links = S.links.filter((l) => l.url);
-    if (S.cv) links.push({ label: "CV downloaden", url: S.cv });
+    if (S.cv) links.push({ label: T("cv.downloaden"), url: S.cv });
     $("#contact-links").innerHTML = links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("");
   }
 
@@ -361,8 +366,8 @@
 
     const doos = document.createElement("dialog");
     doos.className = "vergroot";
-    doos.setAttribute("aria-label", "Vergrote afbeelding");
-    doos.innerHTML = `<button type="button" class="vergroot-sluit" aria-label="Sluiten">&times;</button><img alt=""><p></p>`;
+    doos.setAttribute("aria-label", T("vergroot.label"));
+    doos.innerHTML = `<button type="button" class="vergroot-sluit" aria-label="${esc(T("vergroot.sluit"))}">&times;</button><img alt=""><p></p>`;
     document.body.append(doos);
     const groot = $("img", doos);
     const bijschrift = $("p", doos);
@@ -380,7 +385,7 @@
       img.classList.add("vergrootbaar");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", `Vergroot afbeelding: ${img.alt}`);
+      img.setAttribute("aria-label", T("vergroot.afbeelding", img.alt));
       img.addEventListener("click", () => open(img));
       img.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
