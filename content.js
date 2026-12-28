@@ -108,6 +108,9 @@ window.SITE = {
      opdracht    wat was de vraag? (tekst; lege regel = nieuwe alinea)
      aanpak      lijst van { titel, tekst }: wat heb je gedaan?
      video       embed-link, bv. "https://www.youtube.com/embed/XXXX"
+     prototype   Figma-embedlink (begint met https://embed.figma.com/proto/),
+                 verschijnt als klikbaar prototype onder de coverafbeelding
+     prototypeSoort  "app" (standaard, gsm-formaat) of "website" (volle breedte)
      beelden     lijst van { src, alt, bijschrift }
      beeldenGroot  true = beelden onder elkaar op volle breedte (voor beelden met details)
      resultaat   wat is er uitgekomen? (tekst)
@@ -312,9 +315,9 @@ window.PROJECTS = [
     titel: "Lemonade foodcart",
     lijn: "Een 3D-project waarin ik een eigen foodcart ontwierp en volledig uitwerkte in Blender, van eerste concept tot finale render.",
     categorie: ["3D en games"],
-    jaar: "", // TODO: bv. "2025-2026"
+    jaar: "2025",
     rol: "Concept, 3D-modellering en render",
-    context: "", // TODO: bv. het vak of de opdracht
+    context: "Vak 3D",
     tools: ["Blender"],
     kleur: "geel",
     patroon: "strepen",
@@ -377,6 +380,49 @@ window.PROJECTS = [
     links: [{ label: "Code op GitHub", url: "" }],
   },
 
+  {
+    slug: "student-meals",
+    titel: "Student Meals",
+    lijn: "Een app waarmee studenten snel en goedkoop koken met wat ze nog in huis hebben.",
+    categorie: ["Apps", "UX en onderzoek"],
+    jaar: "2024",
+    rol: "Redesign, UX/UI en prototype",
+    context: "Vak Digital Product",
+    tools: ["Figma"],
+    kleur: "geel",
+    patroon: "strepen",
+    cover: "assets/projecten/student-meals.png",
+    coverAlt: "Schermen van de Student Meals-app op een donkere achtergrond: inloggen, registreren, het profiel, de virtuele koelkast met groenten, het recept voor een BLT-sandwich, de boodschappenlijst en een homescreen met 'welcome Annabel!'. Overal lichtroze knoppen en illustraties van mensen die koken.",
+    prototype: "https://embed.figma.com/proto/38fekrhYRJIwKhWYuTw4Ur/STUDENT-MEALS?node-id=384-1312&starting-point-node-id=384%3A1312&scaling=scale-down&content-scaling=fixed&embed-host=share",
+    opdracht:
+      "Studenten willen snel en goedkoop koken, maar weten vaak niet wat ze kunnen maken met wat er nog in de koelkast ligt. Daardoor kopen ze te veel en gooien ze eten weg. Student Meals helpt hen tijd en geld te besparen en minder eten te verspillen.",
+    aanpak: [
+      {
+        titel: "Drie ingrediënten, meteen gerechten",
+        tekst:
+          "Je kiest drie ingrediënten uit je virtuele koelkast en de app stelt gerechten voor. Je favoriete gerechten bewaar je, zodat je ze later snel terugvindt.",
+      },
+      {
+        titel: "Aan de kleur zie je wat je mist",
+        tekst:
+          "Groen betekent dat je alles in huis hebt, lichtroze dat je één of twee ingrediënten tekort hebt, donkerroze dat je er meer mist. Wat ontbreekt, zet je met één tik op je boodschappenlijst.",
+      },
+      {
+        titel: "Mijn eerste versie herwerkt",
+        tekst:
+          "In de eerste versie stonden de ingrediënten door elkaar en was er geen homescreen. Ik sorteerde de koelkast en de boodschappenlijst en ontwierp een homescreen als vertrekpunt.",
+      },
+      {
+        titel: "Een nieuwe huisstijl",
+        tekst: "Ik gaf de app een nieuwe huisstijl, met andere kleuren, typografie en illustraties.",
+      },
+    ],
+    beelden: [
+      { src: "assets/projecten/student-meals-huisstijl.png", alt: "De oude en de nieuwe huisstijl naast elkaar. Oud: een brandsheet met een groen rond logo met een bord, Epilogue en Red Hat Display, en groen, zalmroze en roodbruin. Nieuw: STUDENT MEALS in bruin met een vork en mes in een groene cirkel, een palet van groen, roze, bordeaux en bruin, het lettertype Urbanist en mockups van de app op telefoons.", bijschrift: "Oude en nieuwe huisstijl" },
+    ],
+    resultaat: "Een klikbaar prototype in Figma, dat je bovenaan deze pagina zelf kunt uitproberen.",
+    links: [],
+  },
   {
     slug: "project-next",
     titel: "Project NEXT",

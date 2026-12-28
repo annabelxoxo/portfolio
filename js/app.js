@@ -287,6 +287,11 @@
     const video = p.video ? `<div class="video"><iframe src="${esc(p.video)}" title="Video over ${esc(p.titel)}" loading="lazy" allowfullscreen></iframe></div>` : "";
     const media = video || beelden ? `<section class="sectie"><h2>Zo ziet het eruit</h2><div class="media${p.beeldenGroot ? " media-groot" : ""}">${video}${beelden}</div></section>` : "";
 
+    // Klikbaar Figma-prototype. Standaard in gsm-formaat; met prototypeSoort: "website" op volle breedte.
+    const prototype = p.prototype
+      ? `<section class="sectie"><h2>Klikbaar prototype</h2><div class="prototype${p.prototypeSoort === "website" ? " prototype-website" : ""}"><iframe src="${esc(p.prototype)}" title="Klikbaar prototype van ${esc(p.titel)}" loading="lazy" allowfullscreen></iframe></div></section>`
+      : "";
+
     const volgende = PROJECTEN.length > 1 ? PROJECTEN[(i + 1) % PROJECTEN.length] : null;
 
     root.innerHTML =
@@ -296,6 +301,7 @@
       (links.length ? `<div class="knoppen">${links.map((l) => `<a class="knop" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : "") +
       (meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "") +
       `<div class="cover">${cover(p, false)}</div>` +
+      prototype +
       sectie("De opdracht", p.opdracht ? alineas(p.opdracht) : "") +
       sectie("Wat ik gedaan heb", aanpak) +
       media +
