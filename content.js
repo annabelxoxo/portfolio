@@ -424,6 +424,51 @@ window.PROJECTS = [
     links: [],
   },
   {
+    slug: "kidcash",
+    titel: "KidCash",
+    lijn: "Een app die kinderen van 10 tot 15 jaar speels leert omgaan met geld.",
+    categorie: ["Apps", "UX en onderzoek"],
+    jaar: "2025",
+    rol: "Redesign, UX/UI en prototype",
+    context: "Vak Digital Product",
+    tools: ["Figma"],
+    kleur: "oranje",
+    patroon: "cirkels",
+    cover: "assets/projecten/kidcash.png",
+    coverAlt: "Het logo van KidCash: een geel vierkant gezichtje met een zonnebril en een brede glimlach, met daarboven 'KidCash by Annabel' op een crèmekleurige achtergrond.",
+    prototype: "https://embed.figma.com/proto/vKnSnwf961mZrrpycu53aF/KidCash?node-id=311-1285&starting-point-node-id=311%3A1285&scaling=scale-down&content-scaling=fixed&embed-host=share",
+    opdracht:
+      "Kinderen gebruiken bijna geen munten of briefjes meer, dus geld is voor hen vaak gewoon een cijfer op een scherm. KidCash leert kinderen van 10 tot 15 jaar op een speelse manier omgaan met geld, met hun ouders als begeleiders.",
+    aanpak: [
+      {
+        titel: "Zakgeld verdienen met klusjes",
+        tekst:
+          "Kinderen verdienen zakgeld met klusjes, zoals de hond uitlaten of de planten water geven. Zo voelen ze dat geld iets is waar je voor werkt.",
+      },
+      {
+        titel: "Sparen en zien waar je geld naartoe gaat",
+        tekst:
+          "Ze sparen voor een eigen doel en zien in een duidelijke grafiek waar hun geld naartoe gaat. Ouders kunnen meekijken en hen begeleiden.",
+      },
+      {
+        titel: "Mijn eerste versie herwerkt",
+        tekst:
+          "Ik bekeek opnieuw of betalen en geld ontvangen niet te moeilijk was voor deze leeftijd, en vernieuwde de schermen voor klusjes en zakgeld.",
+      },
+      {
+        titel: "Een vrolijke stijl",
+        tekst:
+          "De app kreeg nieuwe illustraties en een vrolijke stijl, met een eigen gezichtje als herkenningspunt. Het lettertype is Manrope, met een palet van geel, oranje, roze, groen en blauw.",
+      },
+    ],
+    beelden: [
+      { src: "assets/projecten/kidcash-moodboard.jpg", alt: "Moodboard in geel en zwart: een schatkist vol goud, de definitie van 'Empowerment', 'The future is bright' in handschrift, een tekenfilmspons met geldbriefjes, een gezin dat munten in een spaarvarken stopt, een prinses die blij geldbriefjes vasthoudt, een dollarteken en een klaslokaal in de zon.", bijschrift: "Moodboard" },
+      { src: "assets/projecten/kidcash-huisstijl.jpg", alt: "De huisstijl van KidCash: het logo met het gele gezichtje en de zonnebril, het kleurenpalet #FFC000, #FF7E07, #DE3F67, #8AC53E, #369FFF en #FFF9E9, het lettertype Manrope en mockups van de app op telefoons met het homescreen, het profiel en de portemonnee.", bijschrift: "Huisstijl en mockups" },
+    ],
+    resultaat: "Een klikbaar prototype in Figma, dat je bovenaan deze pagina zelf kunt uitproberen.",
+    links: [],
+  },
+  {
     slug: "project-next",
     titel: "Project NEXT",
     lijn: "Een UX-project en website voor een jeugdorganisatie in Mechelen.",
