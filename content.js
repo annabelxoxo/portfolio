@@ -463,6 +463,7 @@ window.PROJECTS = [
     ],
     beelden: [
       { src: "assets/projecten/kidcash-moodboard.jpg", alt: "Moodboard in geel en zwart: een schatkist vol goud, de definitie van 'Empowerment', 'The future is bright' in handschrift, een tekenfilmspons met geldbriefjes, een gezin dat munten in een spaarvarken stopt, een prinses die blij geldbriefjes vasthoudt, een dollarteken en een klaslokaal in de zon.", bijschrift: "Moodboard" },
+      { src: "assets/projecten/kidcash-logo-oud-nieuw.png", alt: "Het oude en het nieuwe logo naast elkaar. Oud: een blauwe lijntekening van een euromunt met printplaatlijnen. Nieuw: een geel vierkant gezichtje met een bruine zonnebril en een brede glimlach.", bijschrift: "Van oud naar nieuw logo" },
       { src: "assets/projecten/kidcash-huisstijl.jpg", alt: "De huisstijl van KidCash: het logo met het gele gezichtje en de zonnebril, het kleurenpalet #FFC000, #FF7E07, #DE3F67, #8AC53E, #369FFF en #FFF9E9, het lettertype Manrope en mockups van de app op telefoons met het homescreen, het profiel en de portemonnee.", bijschrift: "Huisstijl en mockups" },
     ],
     resultaat: "Een klikbaar prototype in Figma, dat je bovenaan deze pagina zelf kunt uitproberen.",
