@@ -1067,49 +1067,105 @@ button.knop::after {
   background: var(--geel);
   color: var(--inkt);
 }
-/* ---------- Nieuwsbrief-pop-up ---------- */
+/* ---------- Nieuwsbrief-pop-up ----------
+   Gele band bovenaan (zoals de hero), daaronder het formulier.
+   Na inschrijven wisselt hij naar de "Gelukt!"-stap. */
 
 .nieuwsbrief {
-  width: min(30rem, calc(100% - 2 * var(--rand)));
-  padding: clamp(1.5rem, 4vw, 2.25rem);
+  width: min(32rem, calc(100% - 2 * var(--rand)));
+  max-height: calc(100svh - 2rem);
+  padding: 0;
+  overflow: auto;
   background: var(--papier);
   color: var(--inkt);
   border: 1px solid var(--inkt);
-  box-shadow: 0 12px 40px rgba(18, 18, 18, 0.18);
+  box-shadow: 10px 10px 0 var(--inkt);
+}
+.nieuwsbrief[open] {
+  animation: nb-in 0.45s var(--ease);
 }
 .nieuwsbrief::backdrop {
-  background: rgba(18, 18, 18, 0.55);
+  background: rgba(18, 18, 18, 0.6);
+  backdrop-filter: blur(3px);
 }
-.nieuwsbrief h2 {
-  margin: 0 2rem 0.75rem 0;
-  font-size: clamp(1.6rem, 4vw, 2rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+@keyframes nb-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 .nieuwsbrief p {
   margin: 0;
 }
+
+.nb-band {
+  padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.5rem, 5vw, 2.5rem) clamp(1.5rem, 4vw, 2rem);
+  background: var(--geel);
+  border-bottom: 1px solid var(--inkt);
+}
+.nb-label {
+  margin-bottom: 1rem !important;
+  font: 500 0.75rem/1.4 var(--tekst);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nb-label::before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  background: var(--inkt);
+}
+.nieuwsbrief h2 {
+  margin: 0 1.5rem 0 0;
+  font: 600 clamp(2.1rem, 7vw, 3rem) / 0.95 var(--kop);
+  letter-spacing: -0.045em;
+}
+.nieuwsbrief h2:focus {
+  outline: none;
+}
+.nb-inhoud {
+  padding: clamp(1.5rem, 5vw, 2.25rem) clamp(1.5rem, 5vw, 2.5rem) clamp(1.5rem, 5vw, 2.25rem);
+}
+.nb-inhoud > p:first-child {
+  font-size: 1.05rem;
+}
+
 .nieuwsbrief-sluit {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 1.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--inkt);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--inkt);
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.3s var(--ease);
 }
+.nieuwsbrief-sluit:hover {
+  background: var(--inkt);
+  color: var(--geel);
+  transform: rotate(90deg);
+}
+
 .nieuwsbrief-form {
   margin-top: 1.5rem;
 }
 .nieuwsbrief-form label {
   display: block;
   margin-bottom: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font: 500 0.75rem/1.4 var(--tekst);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 .nieuwsbrief-rij {
   display: flex;
@@ -1119,11 +1175,20 @@ button.knop::after {
 .nieuwsbrief-rij input {
   flex: 1 1 14rem;
   min-width: 0;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   border: 1px solid var(--inkt);
+  border-radius: 0;
   background: #fff;
   color: var(--inkt);
   font: 400 1rem/1.2 var(--tekst);
+  transition: box-shadow 0.2s;
+}
+.nieuwsbrief-rij input::placeholder {
+  color: var(--gedempt);
+}
+.nieuwsbrief-rij input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--geel), 0 0 0 4px var(--inkt);
 }
 .nieuwsbrief-rij .knop {
   flex: 0 0 auto;
@@ -1138,9 +1203,78 @@ button.knop::after {
   font-size: 0.9rem;
 }
 .nieuwsbrief .nieuwsbrief-klein {
-  margin-top: 0.25rem;
   font-size: 0.8rem;
   color: var(--gedempt);
+}
+
+/* Stap 2: gelukt */
+.nb-klaar .nb-band {
+  padding-top: clamp(2rem, 6vw, 3rem);
+}
+.nb-klaar .nb-inhoud > p:first-child {
+  margin-bottom: 0.75rem;
+}
+.nb-klaar .knoppen {
+  margin-top: 1.75rem;
+}
+.nb-vink {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  fill: none;
+  stroke: var(--inkt);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nb-vink circle {
+  fill: var(--papier);
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+}
+.nb-vink path {
+  stroke-width: 3.5;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+}
+.is-klaar .nb-vink circle {
+  animation: nb-teken 0.6s var(--ease) forwards;
+}
+.is-klaar .nb-vink path {
+  animation: nb-teken 0.4s var(--ease) 0.45s forwards;
+}
+.is-klaar .nb-klaar {
+  animation: nb-in 0.45s var(--ease);
+}
+@keyframes nb-teken {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nieuwsbrief {
+    box-shadow: 6px 6px 0 var(--inkt);
+  }
+  .nieuwsbrief-rij .knop {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nieuwsbrief[open],
+  .is-klaar .nb-klaar {
+    animation: none;
+  }
+  .nieuwsbrief-sluit {
+    transition: none;
+  }
+  .nb-vink circle,
+  .nb-vink path {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
 }
 
 @media (max-width: 480px) {
