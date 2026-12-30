@@ -920,6 +920,82 @@ button.knop::after {
   font-weight: 500;
 }
 
+/* Skills als icoontegels, de naam verschijnt bij hover */
+.iconen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.iconen + .tags {
+  margin-top: 0.9rem;
+}
+.iconen li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 1px solid var(--lijn);
+  border-radius: 1rem;
+  background: #fff;
+  transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease);
+}
+.iconen img {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+}
+.iconen li:hover {
+  border-color: var(--inkt);
+  background: var(--geel);
+  transform: translateY(-3px);
+}
+.iconen li::after {
+  content: attr(data-naam);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 2;
+  padding: 0.3rem 0.6rem;
+  background: var(--inkt);
+  color: var(--papier);
+  font: 500 0.75rem/1.2 var(--tekst);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.iconen li:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 480px) {
+  .iconen li {
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 0.85rem;
+  }
+  .iconen img {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+
 .contact-pagina {
   padding-bottom: clamp(4rem, 10vw, 8rem);
 }

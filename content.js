@@ -25,14 +25,14 @@ window.SITE = {
   logo: "assets/logo-as.png", // bv. "assets/logo.png" — laat leeg ("") om alleen je naam te tonen
   kop: "Digital designer &\ncreative developer", // \n = nieuwe regel
   intro:
-    "Ik ben Annabel, student Experience Design aan Thomas More in Mechelen. Ik werk in Figma en Webflow, maar ik schrijf ook zelf de code: van websites en apps tot 3D-werelden en data-visualisaties.",
+    "Ik ben Annabel, student Digital Experience Design aan Thomas More in Mechelen. Ik werk in Figma en Webflow, maar ik schrijf ook zelf de code: van websites en apps tot 3D-werelden en data-visualisaties.",
 
   // Kleine stickers/badges onder de intro op de startpagina. Zo veel als je wil, of laat leeg: []
-  rollen: ["Experience Design student", "Design + code"],
+  rollen: ["Digital Experience Design student", "Design + code"],
 
   // Komt in Google en in de preview als je je link deelt (max. ~150 tekens)
   beschrijving:
-    "Portfolio van Annabel, student Experience Design in Mechelen. Websites, apps, Unity en 3D, data-visualisatie en meer.",
+    "Portfolio van Annabel, student Digital Experience Design in Mechelen. Websites, apps, Unity en 3D, data-visualisatie en meer.",
 
   email: "info@annabelsmeulders.be",
   links: [
@@ -51,7 +51,7 @@ window.SITE = {
     foto: "assets/annabel-over-mij.jpg", // laat leeg ("") als je geen foto wil
     fotoAlt: "Annabel lachend buiten in de zon",
     tekst: [
-      "Ik ben Annabel, student Experience Design aan Thomas More in Mechelen. Ik hou van projecten waar ontwerp en techniek samenkomen: iets bedenken, het uittekenen in Figma en het dan ook echt laten werken.",
+      "Ik ben Annabel, student Digital Experience Design aan Thomas More in Mechelen. Ik hou van projecten waar ontwerp en techniek samenkomen: iets bedenken, het uittekenen in Figma en het dan ook echt laten werken.",
       "Ik begon vanuit code en ben steeds meer naar design opgeschoven. Daardoor kan ik zelf bouwen wat ik ontwerp, in Webflow, Framer, React Native of gewoon met code.",
       "Wat ik het leukst vind, is iets maken voor echte mensen: een museumbezoeker die niet weet wat er komt, een school die haar leerlingen wil bereiken of iemand met een visuele beperking die gewoon een website wil gebruiken. Daarom begin ik graag bij de gebruiker en test ik zo vroeg mogelijk.",
     ],
@@ -87,10 +87,33 @@ window.SITE = {
     // De eerste groepen zijn je hard skills (concrete tools en technieken).
     // "Soft skills" hieronder zijn vaardigheden, geen tools — pas de lijst
     // gerust aan naar wat echt bij jou past.
+    // Skills met een icoon in deze lijst verschijnen als icoon (de naam staat
+    // erbij als je erover beweegt). Skills zonder icoon blijven tekst.
+    // Nieuw icoon? Zet een .svg of .png in assets/iconen/ en voeg het hier toe.
+    iconen: {
+      Figma: "assets/iconen/figma.svg",
+      Framer: "assets/iconen/framer.svg",
+      Webflow: "assets/iconen/webflow.svg",
+      "Webflow CMS": "assets/iconen/webflow.svg",
+      Canva: "assets/iconen/canva.svg",
+      "Adobe Creative Cloud": "assets/iconen/adobe.svg",
+      Illustrator: "assets/iconen/illustrator.svg",
+      Photoshop: "assets/iconen/photoshop.svg",
+      HTML: "assets/iconen/html5.svg",
+      CSS: "assets/iconen/css3.svg",
+      JavaScript: "assets/iconen/javascript.svg",
+      "React Native": "assets/iconen/react.svg",
+      PHP: "assets/iconen/php.svg",
+      "VS Code": "assets/iconen/vscode.svg",
+      "Claude.ai": "assets/iconen/claude.svg",
+      Unity: "assets/iconen/unity.svg",
+      Blender: "assets/iconen/blender.svg",
+    },
     vaardigheden: [
-      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Personas en user stories", "Prototypes testen"] },
-      { groep: "Code", items: ["HTML", "CSS", "JavaScript", "React Native", "PHP", "CMS"] },
+      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Canva", "Adobe Creative Cloud", "Illustrator", "Photoshop", "Personas en user stories", "Prototypes testen"] },
+      { groep: "Code", items: ["HTML", "CSS", "JavaScript", "React Native", "PHP", "VS Code", "Webflow CMS"] },
       { groep: "3D en games", items: ["Unity", "Blender"] },
+      { groep: "Tools", items: ["Claude.ai"] },
       { groep: "Soft skills", items: ["Leidinggeven", "Organiseren en plannen", "Communicatie", "Samenwerken", "Creatief probleemoplossen"] },
     ],
   },

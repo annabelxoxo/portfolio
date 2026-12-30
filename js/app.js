@@ -334,8 +334,23 @@
     const o = S.over;
     $("#over-tekst").innerHTML =
       (o.foto ? `<img class="over-foto" src="${esc(o.foto)}" alt="${esc(o.fotoAlt || "")}">` : "") + o.tekst.map((t) => `<p>${esc(t)}</p>`).join("");
+    // Skills met een icoon (S.over.iconen) als icoontegel, de rest als tekst
+    const iconen = o.iconen || {};
     $("#vaardigheden").innerHTML = o.vaardigheden
-      .map((g) => `<div class="groep"><h2>${esc(g.groep)}</h2><ul class="tags">${g.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`)
+      .map((g) => {
+        const metIcoon = g.items.filter((x) => iconen[x]);
+        const tekst = g.items.filter((x) => !iconen[x]);
+        return (
+          `<div class="groep"><h2>${esc(g.groep)}</h2>` +
+          (metIcoon.length
+            ? `<ul class="iconen">${metIcoon
+                .map((x) => `<li data-naam="${esc(x)}"><img src="${esc(iconen[x])}" alt="" width="40" height="40" loading="lazy"><span class="sr-only">${esc(x)}</span></li>`)
+                .join("")}</ul>`
+            : "") +
+          (tekst.length ? `<ul class="tags">${tekst.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
+          `</div>`
+        );
+      })
       .join("");
 
     // "De persoon achter alles"

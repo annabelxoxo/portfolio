@@ -15,15 +15,15 @@
 window.SITE_EN = {
   kop: "Digital designer &\ncreative developer",
   intro:
-    "I'm Annabel, an Experience Design student at Thomas More in Mechelen, Belgium. I work in Figma and Webflow, but I also write the code myself: from websites and apps to 3D worlds and data visualisations.",
-  rollen: ["Experience Design student", "Design + code"],
+    "I'm Annabel, an Digital Experience Design student at Thomas More in Mechelen, Belgium. I work in Figma and Webflow, but I also write the code myself: from websites and apps to 3D worlds and data visualisations.",
+  rollen: ["Digital Experience Design student", "Design + code"],
   beschrijving:
-    "Portfolio of Annabel, Experience Design student in Mechelen. Websites, apps, Unity and 3D, data visualisation and more.",
+    "Portfolio of Annabel, Digital Experience Design student in Mechelen. Websites, apps, Unity and 3D, data visualisation and more.",
 
   over: {
     fotoAlt: "Annabel laughing outside in the sun",
     tekst: [
-      "I'm Annabel, an Experience Design student at Thomas More in Mechelen. I love projects where design and technology meet: coming up with an idea, drawing it out in Figma and then actually making it work.",
+      "I'm Annabel, an Digital Experience Design student at Thomas More in Mechelen. I love projects where design and technology meet: coming up with an idea, drawing it out in Figma and then actually making it work.",
       "I started out in code and have been moving more and more towards design. That means I can build what I design myself, in Webflow, Framer, React Native or just with code.",
       "What I enjoy most is making things for real people: a museum visitor who doesn't know what's coming, a school that wants to reach its students, or someone with a visual impairment who simply wants to use a website. That's why I like to start with the user and test as early as possible.",
     ],
@@ -52,9 +52,10 @@ window.SITE_EN = {
       ],
     },
     vaardigheden: [
-      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Personas and user stories", "Prototype testing"] },
+      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Canva", "Adobe Creative Cloud", "Illustrator", "Photoshop", "Personas and user stories", "Prototype testing"] },
       { groep: "Code" },
       { groep: "3D and games", items: ["Unity", "Blender"] },
+      { groep: "Tools" },
       { groep: "Soft skills", items: ["Leadership", "Organising and planning", "Communication", "Teamwork", "Creative problem solving"] },
     ],
   },

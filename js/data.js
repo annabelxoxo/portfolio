@@ -12,11 +12,11 @@ window.SITE = {
   naam: "Annabel",
   kop: "Ik ontwerp digitale ervaringen en bouw ze zelf.",
   intro:
-    "Ik ben Annabel, student Experience Design aan Thomas More in Mechelen. Ik werk in Figma en Webflow, maar ik schrijf ook zelf de code: van websites en apps tot 3D-werelden en data-visualisaties.",
+    "Ik ben Annabel, student Digital Experience Design aan Thomas More in Mechelen. Ik werk in Figma en Webflow, maar ik schrijf ook zelf de code: van websites en apps tot 3D-werelden en data-visualisaties.",
 
   // Komt in Google en in de preview als je je link deelt (max. ~150 tekens)
   beschrijving:
-    "Portfolio van Annabel, student Experience Design in Mechelen. Websites, apps, Unity en 3D, data-visualisatie en meer.",
+    "Portfolio van Annabel, student Digital Experience Design in Mechelen. Websites, apps, Unity en 3D, data-visualisatie en meer.",
 
   // TODO: vervang door je eigen gegevens
   email: "info@annabelsmeulders.be",
@@ -31,7 +31,7 @@ window.SITE = {
     foto: "", // bv. "assets/annabel.jpg" (laat leeg als je geen foto wil)
     fotoAlt: "Portretfoto van Annabel",
     tekst: [
-      "Ik ben Annabel, student Experience Design aan Thomas More in Mechelen. Ik hou van projecten waar ontwerp en techniek samenkomen: iets bedenken, het uittekenen in Figma en het dan ook echt laten werken.",
+      "Ik ben Annabel, student Digital Experience Design aan Thomas More in Mechelen. Ik hou van projecten waar ontwerp en techniek samenkomen: iets bedenken, het uittekenen in Figma en het dan ook echt laten werken.",
       "Ik begon vanuit code en ben steeds meer naar design opgeschoven. Daardoor kan ik zelf bouwen wat ik ontwerp, in Webflow, Framer, React Native of gewoon met code.",
       "Naast school ben ik praeses van studentenvereniging Retabo in Mechelen. Ik zorg er voor de administratie, de financiën, de social media en de events, van TD's tot merchandise. Daarnaast ben ik hoofdanimator bij een jeugdkampenorganisatie, waar ik activiteiten en spellen bedenk en mee de planning van de kampen maak. Daar merk ik elke week dat een goed idee pas werkt als het ook georganiseerd raakt.",
     ],
