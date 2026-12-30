@@ -110,7 +110,8 @@ window.SITE = {
       Blender: "assets/iconen/blender.svg",
     },
     vaardigheden: [
-      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Canva", "Adobe Creative Cloud", "Illustrator", "Photoshop", "Personas en user stories", "Prototypes testen"] },
+      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Canva", "Adobe Creative Cloud", "Illustrator", "Photoshop"] },
+      { groep: "UX", items: ["UX-onderzoek", "Personas en user stories", "Prototypes testen", "Toegankelijk ontwerpen"] },
       { groep: "Code", items: ["HTML", "CSS", "JavaScript", "React Native", "PHP", "VS Code", "Webflow CMS"] },
       { groep: "3D en games", items: ["Unity", "Blender"] },
       { groep: "Tools", items: ["Claude.ai"] },

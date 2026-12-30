@@ -52,7 +52,8 @@ window.SITE_EN = {
       ],
     },
     vaardigheden: [
-      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Canva", "Adobe Creative Cloud", "Illustrator", "Photoshop", "Personas and user stories", "Prototype testing"] },
+      { groep: "Design", items: ["Figma", "Framer", "Webflow", "Canva", "Adobe Creative Cloud", "Illustrator", "Photoshop"] },
+      { groep: "UX", items: ["UX research", "Personas and user stories", "Prototype testing", "Accessible design"] },
       { groep: "Code" },
       { groep: "3D and games", items: ["Unity", "Blender"] },
       { groep: "Tools" },
