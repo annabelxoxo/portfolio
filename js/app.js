@@ -269,12 +269,24 @@
     const desc = $('meta[name="description"]');
     if (desc) desc.setAttribute("content", p.lijn);
 
+    // Team: elke teamgenoot is een naam, of { naam, url } met een link naar hun portfolio.
+    // Geen team = "Individueel".
+    const team = (p.team || []).length
+      ? p.team
+          .map((lid) => {
+            const naam = typeof lid === "string" ? lid : lid.naam;
+            const url = typeof lid === "string" ? "" : lid.url;
+            return url ? `<a class="meta-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(naam)}</a>` : esc(naam);
+          })
+          .join(", ")
+      : esc(T("meta.individueel"));
+
     const meta = [
-      [T("meta.rol"), p.rol],
-      [T("meta.context"), p.context],
-      [T("meta.jaar"), p.jaar],
-      [T("meta.tools"), (p.tools || []).join(", ")],
-      [T("meta.team"), (p.team || []).join(", ")],
+      [T("meta.rol"), esc(p.rol || "")],
+      [T("meta.context"), esc(p.context || "")],
+      [T("meta.jaar"), esc(p.jaar || "")],
+      [T("meta.tools"), esc((p.tools || []).join(", "))],
+      [T("meta.team"), team],
     ].filter(([, waarde]) => waarde);
 
     const links = (p.links || []).filter((l) => l.url);
@@ -304,7 +316,7 @@
       `<h1>${esc(p.titel)}</h1>` +
       `<p class="lead">${esc(p.lijn)}</p>` +
       (links.length ? `<div class="knoppen">${links.map((l) => `<a class="knop" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : "") +
-      (meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "") +
+      (meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") +
       `<div class="cover">${cover(p, false)}</div>` +
       prototype +
       sectie(T("sectie.opdracht"), p.opdracht ? alineas(p.opdracht) : "") +

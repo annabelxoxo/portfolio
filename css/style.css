@@ -109,7 +109,8 @@ h3 {
 .meer,
 .voet-mail,
 .contact-links a,
-.terug {
+.terug,
+.meta-link {
   text-decoration: none;
   background-image: linear-gradient(var(--geel), var(--geel));
   background-repeat: no-repeat;
@@ -122,7 +123,8 @@ h3 {
 .meer:hover,
 .voet-mail:hover,
 .contact-links a:hover,
-.terug:hover {
+.terug:hover,
+.meta-link:hover {
   background-size: 100% 0.32em;
 }
 
@@ -749,6 +751,12 @@ button.knop::after {
 }
 .meta dt {
   color: var(--gedempt);
+}
+.meta-link {
+  background-size: 100% 0.32em;
+}
+.meta-link:hover {
+  background-size: 100% 0.9em;
 }
 .meta dd {
   margin: 0.35rem 0 0;

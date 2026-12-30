@@ -89,8 +89,8 @@ window.SITE = {
     // gerust aan naar wat echt bij jou past.
     vaardigheden: [
       { groep: "Design", items: ["Figma", "Framer", "Webflow", "Personas en user stories", "Prototypes testen"] },
-      { groep: "Code", items: ["JavaScript", "React Native", "PHP", "Python", "C#", "D3.js"] },
-      { groep: "3D en games", items: ["Unity", "three.js en WebXR", "Blender"] },
+      { groep: "Code", items: ["HTML", "CSS", "JavaScript", "React Native", "PHP", "CMS"] },
+      { groep: "3D en games", items: ["Unity", "Blender"] },
       { groep: "Soft skills", items: ["Leidinggeven", "Organiseren en plannen", "Communicatie", "Samenwerken", "Creatief probleemoplossen"] },
     ],
   },
@@ -107,7 +107,8 @@ window.SITE = {
      rol         wat jij deed (mag leeg)
      context     school, klant of vak (mag leeg)
      tools       lijst met tools
-     team        lijst met namen van teamgenoten (mag leeg)
+     team        lijst van teamgenoten: "Naam" of { naam: "Naam", url: "link" }
+                 (leeg = er staat "Individueel")
      kleur       blauw | roze | geel | mint | oranje (kleur van de cover)
      patroon     cirkels | blokken | strepen | golven | stippen | bogen
      cover       pad naar een echte afbeelding, bv. "assets/projecten/eko.jpg"
@@ -536,6 +537,11 @@ window.PROJECTS = [
     rol: "UX en webdesign",
     context: "Teamproject",
     tools: ["Framer"],
+    team: [
+      { naam: "Amel", url: "https://portfolio-amel-xd.vercel.app/" },
+      "Zineb",
+      "Louis-Victor",
+    ],
     kleur: "oranje",
     patroon: "stippen",
     cover: "assets/projecten/project-next.png",
@@ -563,6 +569,10 @@ window.PROJECTS = [
     rol: "UX en webdesign",
     context: "Teamproject",
     tools: [],
+    team: [
+      "Mauro",
+      { naam: "Jasmine", url: "https://portfolio-amel-xd.vercel.app/next.html" },
+    ],
     kleur: "mint",
     patroon: "blokken",
     cover: "assets/projecten/licht-en-liefde.png",

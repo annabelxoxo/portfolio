@@ -54,7 +54,7 @@ window.SITE_EN = {
     vaardigheden: [
       { groep: "Design", items: ["Figma", "Framer", "Webflow", "Personas and user stories", "Prototype testing"] },
       { groep: "Code" },
-      { groep: "3D and games", items: ["Unity", "three.js and WebXR", "Blender"] },
+      { groep: "3D and games", items: ["Unity", "Blender"] },
       { groep: "Soft skills", items: ["Leadership", "Organising and planning", "Communication", "Teamwork", "Creative problem solving"] },
     ],
   },
