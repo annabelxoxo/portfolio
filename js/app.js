@@ -291,16 +291,6 @@
 
     const links = (p.links || []).filter((l) => l.url);
 
-    const sectie = (titel, inhoud) => (inhoud ? `<section class="sectie"><h2>${titel}</h2><div class="tekst">${inhoud}</div></section>` : "");
-
-    const aanpak = (p.aanpak || []).map((s) => `<div class="stap"><h3>${esc(s.titel)}</h3><p>${esc(s.tekst)}</p></div>`).join("");
-
-    const beelden = (p.beelden || [])
-      .map(
-        (b) =>
-          `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy">${b.bijschrift ? `<figcaption>${esc(b.bijschrift)}</figcaption>` : ""}</figure>`
-      )
-      .join("");
     // Video: een eigen bestand (.mp4/.webm) of een embed-link (YouTube, Vimeo)
     const eigenVideo = p.video && /\.(mp4|webm|mov)$/i.test(p.video);
     const video = !p.video
@@ -308,46 +298,13 @@
       : eigenVideo
         ? `<div class="video"><video src="${esc(p.video)}"${p.videoPoster ? ` poster="${esc(p.videoPoster)}"` : ""} controls playsinline preload="metadata" aria-label="${esc(T("video.titel", p.titel))}"></video></div>`
         : `<div class="video"><iframe src="${esc(p.video)}" title="${esc(T("video.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div>`;
-    const media = video || beelden ? `<section class="sectie"><h2>${esc(T("sectie.media"))}</h2><div class="media${p.beeldenGroot ? " media-groot" : ""}">${video}${beelden}</div></section>` : "";
-
-    // Klikbaar Figma-prototype. Standaard in gsm-formaat; met prototypeSoort: "website" op volle breedte.
-    const prototype = p.prototype
-      ? `<section class="sectie"><h2>${esc(T("sectie.prototype"))}</h2><div class="prototype${p.prototypeSoort === "website" ? " prototype-website" : ""}"><iframe src="${esc(p.prototype)}" title="${esc(T("prototype.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div></section>`
-      : "";
-
-    // Figma Slides-presentatie (bv. met video erin), in breedbeeld
-    const presentatie = p.presentatie
-      ? `<section class="sectie"><h2>${esc(T("sectie.presentatie"))}</h2><div class="presentatie"><iframe src="${esc(p.presentatie)}" title="${esc(T("presentatie.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div></section>`
-      : "";
-
     const volgende = PROJECTEN.length > 1 ? PROJECTEN[(i + 1) % PROJECTEN.length] : null;
 
-    // A/B-test: versie B krijgt de nieuwe case-layout met scrolleffect
-    if (window.abVariant === "B") {
-      root.classList.add("case");
-      root.innerHTML = caseLayout(p, { meta, links, video, volgende });
-      scrolIn(root);
-      return;
-    }
-
-    root.innerHTML =
-      `<a class="terug" href="projecten.html">${esc(T("terug"))}</a>` +
-      `<h1>${esc(p.titel)}</h1>` +
-      `<p class="lead">${esc(p.lijn)}</p>` +
-      (links.length ? `<div class="knoppen">${links.map((l) => `<a class="knop" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : "") +
-      (meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") +
-      `<div class="cover">${cover(p, false)}</div>` +
-      prototype +
-      presentatie +
-      sectie(T("sectie.opdracht"), p.opdracht ? alineas(p.opdracht) : "") +
-      sectie(T("sectie.aanpak"), aanpak) +
-      media +
-      sectie(T("sectie.resultaat"), p.resultaat ? alineas(p.resultaat) : "") +
-      sectie(T("sectie.geleerd"), p.leerpunten && p.leerpunten.length ? `<ul>${p.leerpunten.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "") +
-      (volgende ? `<aside class="volgende"><p>${esc(T("volgende"))}</p><ul class="lijst" id="volgende">${rij(volgende)}</ul></aside>` : "");
+    root.classList.add("case");
+    root.innerHTML = caseLayout(p, { meta, links, video, volgende });
   }
 
-  /* ---------- Versie B: case-layout ----------
+  /* ---------- Case-layout van een projectpagina ----------
      Opbouw: label + grote titel, groot beeld, intro met gegevens,
      "In actie" (prototype, video of presentatie), dan secties met
      links een label en kop en rechts de tekst. De werkwijze staat in
@@ -444,17 +401,37 @@
     return html;
   }
 
-  // Scrolleffect van versie B: blokken schuiven mee omhoog in beeld terwijl je scrolt.
-  // Browsers met scroll-gestuurde animaties (CSS animation-timeline) doen dat volledig
-  // in CSS; andere browsers krijgen een korte inschuif-animatie zodra het blok in beeld komt.
-  function scrolIn(root) {
+  /* ---------- Scrolleffect op elke pagina ----------
+     Blokken schuiven mee omhoog in beeld terwijl je scrolt. Browsers met
+     scroll-gestuurde animaties (CSS animation-timeline) doen dat volledig in
+     CSS, gekoppeld aan de scrollpositie. Andere browsers (bv. Firefox) krijgen
+     een korte inschuif-animatie zodra het blok in beeld komt.
+     Welke blokken meedoen, staat in SCROL hieronder; op de projectpagina
+     krijgen de blokken de klasse scrol-in al bij het opbouwen. */
+
+  const SCROL = [
+    ".werk-heading", ".lijst > li", ".duo > *",
+    ".paginakop h1", ".filters", ".klein h2", ".klein-lijst > li",
+    ".over-foto", "#over-tekst > p", ".groep", ".persoon > h2", ".persoon-intro", ".persoon-blok",
+    ".contact-pagina > *",
+    ".voet h2", ".voet-mail",
+  ].join(", ");
+
+  function scrolEffect() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const markeer = () => document.querySelectorAll(SCROL).forEach((el) => el.classList.add("scrol-in"));
+
     if (CSS.supports && CSS.supports("animation-timeline: view()")) {
-      root.classList.add("scrol-css");
+      document.documentElement.classList.add("scrol-css");
+      markeer();
+      // Nieuwe blokken (bv. na het filteren van projecten) doen ook mee
+      new MutationObserver(markeer).observe(document.body, { childList: true, subtree: true });
       return;
     }
+
     if (!("IntersectionObserver" in window)) return;
-    root.classList.add("scrol-js");
+    document.documentElement.classList.add("scrol-js");
+    const gezien = new WeakSet();
     const kijker = new IntersectionObserver(
       (items) => {
         items.forEach((item) => {
@@ -465,8 +442,18 @@
       },
       { rootMargin: "0px 0px -6% 0px" }
     );
-    root.querySelectorAll(".scrol-in").forEach((el) => kijker.observe(el));
+    const volg = () => {
+      markeer();
+      document.querySelectorAll(".scrol-in").forEach((el) => {
+        if (gezien.has(el)) return;
+        gezien.add(el);
+        kijker.observe(el);
+      });
+    };
+    volg();
+    new MutationObserver(volg).observe(document.body, { childList: true, subtree: true });
   }
+
 
   /* ---------- Over mij ---------- */
 
@@ -574,4 +561,5 @@
   else if (PAGINA === "over") over();
   else if (PAGINA === "contact") contact();
   vergroten();
+  scrolEffect();
 })();

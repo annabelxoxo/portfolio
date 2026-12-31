@@ -1595,7 +1595,7 @@ html:has(.vergroot[open]) {
 }
 
 /* ==========================================================================
-   A/B-test, versie B: case-layout (projectpagina)
+   Case-layout (projectpagina)
    ========================================================================== */
 
 .case .terug {
@@ -1932,7 +1932,8 @@ html:has(.vergroot[open]) {
   }
 }
 
-/* Scrolleffect: blokken schuiven mee omhoog in beeld terwijl je scrolt.
+/* Scrolleffect op elke pagina (zie scrolEffect() in js/app.js):
+   blokken schuiven mee omhoog in beeld terwijl je scrolt.
    Geen wazigheid: alleen beweging en een zachte fade. */
 @keyframes scrol-in {
   from {
@@ -1952,6 +1953,7 @@ html:has(.vergroot[open]) {
 }
 /* Andere browsers: korte inschuif-animatie zodra het blok in beeld komt */
 .scrol-js .scrol-in {
+  animation: none;
   opacity: 0;
   transform: translateY(70px);
   transition: opacity 0.8s ease, transform 0.9s var(--ease);

@@ -41,10 +41,6 @@
     if (toestemmingGegeven) return;
     toestemmingGegeven = true;
     gtag("consent", "update", { analytics_storage: "granted" });
-    if (window.abVariant) {
-      try { localStorage.setItem("ab_variant", window.abVariant); } catch (e) {}
-      dataLayer.push({ ab_variant: window.abVariant });
-    }
     dataLayer.push({ event: "analytics_toegestaan" });
   }
 
@@ -69,7 +65,6 @@
     toestemmingGegeven = false;
     gtag("consent", "update", { analytics_storage: "denied" });
     wisCookies();
-    try { localStorage.removeItem("ab_variant"); } catch (e) {}
     location.reload();
   }
 
@@ -118,6 +113,13 @@
   }
 
   /* ---------- Start ---------- */
+
+  // Opruimen: de A/B-test is gestopt, de bewaarde groep is niet meer nodig
+  try {
+    localStorage.removeItem("ab_variant");
+  } catch (e) {
+    /* niet erg */
+  }
 
   const keuze = leesKeuze();
   if (keuze === "ja") geefToestemming();
