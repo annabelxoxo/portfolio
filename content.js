@@ -140,10 +140,14 @@ window.SITE = {
      coverAlt    beschrijving van die afbeelding voor screenreaders
      opdracht    wat was de vraag? (tekst; lege regel = nieuwe alinea)
      aanpak      lijst van { titel, tekst }: wat heb je gedaan?
-     video       embed-link, bv. "https://www.youtube.com/embed/XXXX"
+     video       embed-link, bv. "https://www.youtube.com/embed/XXXX",
+                 of een eigen videobestand, bv. "assets/projecten/naam.mp4"
+     videoPoster stilstaand beeld voor een eigen videobestand (mag leeg)
      prototype   Figma-embedlink (begint met https://embed.figma.com/proto/),
                  verschijnt als klikbaar prototype onder de coverafbeelding
      prototypeSoort  "app" (standaard, gsm-formaat) of "website" (volle breedte)
+     presentatie Figma Slides-embedlink (https://embed.figma.com/deck/...),
+                 verschijnt als blok "Presentatie" in breedbeeld
      beelden     lijst van { src, alt, bijschrift }
      beeldenGroot  true = beelden onder elkaar op volle breedte (voor beelden met details)
      resultaat   wat is er uitgekomen? (tekst)
@@ -316,6 +320,8 @@ window.PROJECTS = [
     kleur: "mint",
     patroon: "bogen",
     cover: "assets/projecten/wat-neem-je-mee.png",
+    video: "assets/projecten/wat-neem-je-mee.mp4",
+    videoPoster: "assets/projecten/wat-neem-je-mee-poster.jpg",
     coverAlt: "Startscherm van Wat neem je mee: een donkere kamer uit 1966 met een koffer op tafel en de tekst 'Leg je hand op de koffer'.",
     uitgelicht: true,
     opdracht:
@@ -354,27 +360,38 @@ window.PROJECTS = [
     tools: ["Blender"],
     kleur: "geel",
     patroon: "strepen",
-    cover: "assets/projecten/foodcart.jpg",
-    coverAlt: "Render van een witte lemonade-kar met een geel-wit gestreept dak, bakken vol citroenen, een houten wiel en een hangplant ernaast.",
+    cover: "assets/projecten/foodcart-render.jpg",
+    coverAlt: "Finale render van de lemonade-kar recht van voren in een park: een witte kar met een geel-wit gestreept dak, bakken vol citroenen, een houten wiel, vlaggetjes en lichtjes, een bankje en een krijtbord 'fresh squeezed lemonade'.",
     opdracht:
       "Voor deze opdracht moest ik een eigen foodcart ontwerpen en uitwerken in 3D. Ik begon dus niet vanuit een bestaand model, maar moest zelf nadenken over de vorm, stijl en uitstraling van de cart.\n\nDe uitdaging zat voor mij vooral in het combineren van het technische 3D-werk met de visuele kant. Het model moest kloppen, maar de uiteindelijke render moest ook een duidelijke sfeer en eigen uitstraling hebben.",
     aanpak: [
       {
         titel: "Inspiratie en sfeer",
-        tekst: "Ik verzamelde inspiratie en bepaalde welke uitstraling mijn foodcart moest krijgen.",
+        tekst: "Ik verzamelde inspiratie en bepaalde welke uitstraling mijn foodcart moest krijgen: een moodboard met lettertype en kleurenpalet.",
+      },
+      {
+        titel: "Modelleren",
+        tekst: "Ik modelleerde eerst de vorm, nog zonder materialen: de kar met het dak, de bakken vol citroenen, het wiel en een hangplant.",
+      },
+      {
+        titel: "Materialen en eerste renders",
+        tekst: "Daarna gaf ik alles materialen en kleur, en maakte ik eerste renders van de kar en van de toonbank met citruspers, kassa en bekers.",
+      },
+      {
+        titel: "Omgeving en finale render",
+        tekst: "Voor de finale versie zette ik de kar in een park, met bomen, een haag, een bankje, vlaggetjes, lichtjes en een krijtbord, en renderde ik alles opnieuw in daglicht.",
       },
     ],
     beelden: [
-      {
-        src: "assets/projecten/foodcart-moodboard.jpg",
-        alt: "Moodboard met foto's van lemonadekraampjes, citroenen, geel-wit gestreepte luifels en rietjes, het lettertype Franklin Gothic Demi en een kleurenpalet van olijfgroen, geel, crème, grijsblauw en donkerblauw.",
-        bijschrift: "Moodboard: sfeer, lettertype en kleurenpalet",
-      },
-      {
-        src: "assets/projecten/foodcart-toonbank.jpg",
-        alt: "Close-up van de toonbank met een citruspers, een kassa, een pot rietjes, bekers met deksel, losse citroenen en een snijplank.",
-        bijschrift: "Detail van de toonbank",
-      },
+      { src: "assets/projecten/foodcart-moodboard.jpg", alt: "Moodboard met foto's van lemonadekraampjes, citroenen, geel-wit gestreepte luifels en rietjes, het lettertype Franklin Gothic Demi en een kleurenpalet van olijfgroen, geel, crème, grijsblauw en donkerblauw.", bijschrift: "1. Moodboard: sfeer, lettertype en kleurenpalet" },
+      { src: "assets/projecten/foodcart-model.jpg", alt: "Het grijze 3D-model in Blender, nog zonder materialen: de kar met dak, bakken met citroenen, een wiel met spaken en een hangplant.", bijschrift: "2. Het model, nog zonder materialen" },
+      { src: "assets/projecten/foodcart.jpg", alt: "Eerste render van de witte lemonade-kar met een geel-wit gestreept dak, bakken vol citroenen, een houten wiel en een hangplant, tegen een donkere achtergrond.", bijschrift: "3. Eerste render met materialen" },
+      { src: "assets/projecten/foodcart-toonbank.jpg", alt: "Eerste render van de toonbank met een citruspers, een kassa, een pot rietjes, bekers met deksel, losse citroenen en een snijplank, tegen een donkere achtergrond.", bijschrift: "4. Eerste render van de toonbank" },
+      { src: "assets/projecten/foodcart-blender-scene.jpg", alt: "De volledige scène in Blender: de kar op een rond geplaveid plein in een park, met bomen, een haag, een bankje, vlaggetjes, een krijtbord en de camera's.", bijschrift: "5. De scène opgebouwd in Blender" },
+      { src: "assets/projecten/foodcart-render-schuin.jpg", alt: "Finale render van de lemonade-kar schuin van voren in een park, met een bankje, een hangplant, een krat citroenen en een krijtbord 'fresh squeezed lemonade'.", bijschrift: "6. Finale render" },
+      { src: "assets/projecten/foodcart-toonbank-finaal.jpg", alt: "Finale render van de toonbank in zonlicht, met de gele citruspers, de kassa, rietjes, bekers en een snijplank met een halve citroen.", bijschrift: "7. De toonbank in de finale render" },
+      { src: "assets/projecten/foodcart-citroenen.jpg", alt: "Close-up van de houten bakken vol citroenen.", bijschrift: "8. Detail: de citroenen" },
+      { src: "assets/projecten/foodcart-bekers.jpg", alt: "Close-up van drie bekers met een zwart deksel en rietje, met daarop een lachende citroen als logo.", bijschrift: "9. Detail: bekers met eigen citroenlogo" },
     ],
     beeldenGroot: true,
   },
@@ -561,6 +578,8 @@ window.PROJECTS = [
     rol: "UX en webdesign",
     context: "Teamproject",
     tools: ["Framer"],
+    prototype: "https://embed.figma.com/proto/EZd8kWamTngPt7jIBkwuJb/PROJECT-NEXT?node-id=742-748&starting-point-node-id=742%3A748&page-id=24%3A3&scaling=scale-down&content-scaling=fixed&embed-host=share",
+    prototypeSoort: "website",
     team: [
       { naam: "Amel", url: "https://portfolio-amel-xd.vercel.app/" },
       "Zineb",
@@ -582,7 +601,6 @@ window.PROJECTS = [
         tekst: "De site is gebouwd in Framer en werd voorgesteld tijdens een jurypitch.",
       },
     ],
-    links: [{ label: "Bekijk de site", url: "" }],
   },
 
   {
@@ -593,6 +611,7 @@ window.PROJECTS = [
     rol: "UX en webdesign",
     context: "Teamproject",
     tools: [],
+    presentatie: "https://embed.figma.com/deck/DXiVSO1CzE3l2GTvUScqW9?embed-host=share",
     team: [
       "Mauro",
       { naam: "Jasmine", url: "https://portfolio-amel-xd.vercel.app/next.html" },

@@ -842,10 +842,16 @@ button.knop::after {
   overflow: hidden;
   background: var(--vlak);
 }
-.video iframe {
+.video iframe,
+.video video {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
+}
+.video video {
+  object-fit: contain;
+  background: var(--inkt);
 }
 
 /* Klikbaar Figma-prototype: standaard een gsm, met .prototype-website op volle breedte */
@@ -861,6 +867,16 @@ button.knop::after {
 .prototype-website iframe {
   max-width: 100%;
   height: 600px;
+}
+
+/* Figma Slides-presentatie in breedbeeld */
+.presentatie iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  background: var(--vlak);
 }
 
 .volgende {
@@ -1576,4 +1592,17 @@ html:has(.vergroot[open]) {
   .rij:focus-visible .rij-thumb svg {
     transform: none;
   }
+}
+
+/* A/B-test, versie B */
+.ab-beweeg {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ab-beweeg.ab-zichtbaar {
+  opacity: 1;
+  filter: none;
+  transform: none;
 }

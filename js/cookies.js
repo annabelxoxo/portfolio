@@ -41,6 +41,10 @@
     if (toestemmingGegeven) return;
     toestemmingGegeven = true;
     gtag("consent", "update", { analytics_storage: "granted" });
+    if (window.abVariant) {
+      try { localStorage.setItem("ab_variant", window.abVariant); } catch (e) {}
+      dataLayer.push({ ab_variant: window.abVariant });
+    }
     dataLayer.push({ event: "analytics_toegestaan" });
   }
 
@@ -65,6 +69,7 @@
     toestemmingGegeven = false;
     gtag("consent", "update", { analytics_storage: "denied" });
     wisCookies();
+    try { localStorage.removeItem("ab_variant"); } catch (e) {}
     location.reload();
   }
 

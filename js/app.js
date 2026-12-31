@@ -301,12 +301,23 @@
           `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy">${b.bijschrift ? `<figcaption>${esc(b.bijschrift)}</figcaption>` : ""}</figure>`
       )
       .join("");
-    const video = p.video ? `<div class="video"><iframe src="${esc(p.video)}" title="${esc(T("video.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div>` : "";
+    // Video: een eigen bestand (.mp4/.webm) of een embed-link (YouTube, Vimeo)
+    const eigenVideo = p.video && /\.(mp4|webm|mov)$/i.test(p.video);
+    const video = !p.video
+      ? ""
+      : eigenVideo
+        ? `<div class="video"><video src="${esc(p.video)}"${p.videoPoster ? ` poster="${esc(p.videoPoster)}"` : ""} controls playsinline preload="metadata" aria-label="${esc(T("video.titel", p.titel))}"></video></div>`
+        : `<div class="video"><iframe src="${esc(p.video)}" title="${esc(T("video.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div>`;
     const media = video || beelden ? `<section class="sectie"><h2>${esc(T("sectie.media"))}</h2><div class="media${p.beeldenGroot ? " media-groot" : ""}">${video}${beelden}</div></section>` : "";
 
     // Klikbaar Figma-prototype. Standaard in gsm-formaat; met prototypeSoort: "website" op volle breedte.
     const prototype = p.prototype
       ? `<section class="sectie"><h2>${esc(T("sectie.prototype"))}</h2><div class="prototype${p.prototypeSoort === "website" ? " prototype-website" : ""}"><iframe src="${esc(p.prototype)}" title="${esc(T("prototype.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div></section>`
+      : "";
+
+    // Figma Slides-presentatie (bv. met video erin), in breedbeeld
+    const presentatie = p.presentatie
+      ? `<section class="sectie"><h2>${esc(T("sectie.presentatie"))}</h2><div class="presentatie"><iframe src="${esc(p.presentatie)}" title="${esc(T("presentatie.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div></section>`
       : "";
 
     const volgende = PROJECTEN.length > 1 ? PROJECTEN[(i + 1) % PROJECTEN.length] : null;
@@ -319,12 +330,28 @@
       (meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") +
       `<div class="cover">${cover(p, false)}</div>` +
       prototype +
+      presentatie +
       sectie(T("sectie.opdracht"), p.opdracht ? alineas(p.opdracht) : "") +
       sectie(T("sectie.aanpak"), aanpak) +
       media +
       sectie(T("sectie.resultaat"), p.resultaat ? alineas(p.resultaat) : "") +
       sectie(T("sectie.geleerd"), p.leerpunten && p.leerpunten.length ? `<ul>${p.leerpunten.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "") +
       (volgende ? `<aside class="volgende"><p>${esc(T("volgende"))}</p><ul class="lijst" id="volgende">${rij(volgende)}</ul></aside>` : "");
+
+    // A/B-test: in versie B komt alles van wazig naar scherp in beeld
+    if (window.abVariant === "B" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const kijker = new IntersectionObserver((items) => {
+        items.filter((item) => item.isIntersecting).forEach((item, nr) => {
+          item.target.style.transitionDelay = `${nr * 90}ms`;
+          item.target.classList.add("ab-zichtbaar");
+          kijker.unobserve(item.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      root.querySelectorAll("h1, .lead, .meta, .cover, .sectie h2, .tekst > *, .prototype, .video, figure").forEach((el) => {
+        el.classList.add("ab-beweeg");
+        kijker.observe(el);
+      });
+    }
 
   }
 

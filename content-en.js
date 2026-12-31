@@ -202,26 +202,28 @@ window.PROJECTS_EN = {
     lijn: "A 3D project in which I designed my own food cart and fully developed it in Blender, from first concept to final render.",
     rol: "Concept, 3D modelling and rendering",
     context: "3D course",
-    coverAlt: "Render of a white lemonade cart with a yellow and white striped roof, crates full of lemons, a wooden wheel and a hanging plant next to it.",
+    coverAlt: "Final render of the lemonade cart from the front in a park: a white cart with a yellow and white striped roof, crates full of lemons, a wooden wheel, bunting and string lights, a bench and a 'fresh squeezed lemonade' chalkboard.",
     opdracht:
       "For this assignment I had to design my own food cart and develop it in 3D. So I didn't start from an existing model: I had to think about the shape, style and look of the cart myself.\n\nFor me, the challenge was mainly in combining the technical 3D work with the visual side. The model had to be right, but the final render also needed a clear atmosphere and a look of its own.",
     aanpak: [
-      {
-        titel: "Inspiration and mood",
-        tekst: "I gathered inspiration and decided what look my food cart should have.",
-      },
+      { titel: "Inspiration and mood", tekst: "I gathered inspiration and decided what look my food cart should have: a moodboard with a typeface and colour palette." },
+      { titel: "Modelling", tekst: "First I modelled the shape, still without materials: the cart with its roof, the crates full of lemons, the wheel and a hanging plant." },
+      { titel: "Materials and first renders", tekst: "Then I gave everything materials and colour, and made first renders of the cart and of the counter with the citrus press, cash register and cups." },
+      { titel: "Setting and final render", tekst: "For the final version I placed the cart in a park, with trees, a hedge, a bench, bunting, string lights and a chalkboard, and rendered everything again in daylight." },
     ],
     beelden: [
-      {
-        alt: "Moodboard with photos of lemonade stands, lemons, yellow and white striped awnings and straws, the Franklin Gothic Demi typeface and a colour palette of olive green, yellow, cream, grey-blue and dark blue.",
-        bijschrift: "Moodboard: mood, typeface and colour palette",
-      },
-      {
-        alt: "Close-up of the counter with a citrus press, a cash register, a jar of straws, cups with lids, loose lemons and a chopping board.",
-        bijschrift: "Detail of the counter",
-      },
+      { alt: "Moodboard with photos of lemonade stands, lemons, yellow and white striped awnings and straws, the Franklin Gothic Demi typeface and a colour palette of olive green, yellow, cream, grey-blue and dark blue.", bijschrift: "1. Moodboard: mood, typeface and colour palette" },
+      { alt: "The grey 3D model in Blender, still without materials: the cart with its roof, crates of lemons, a spoked wheel and a hanging plant.", bijschrift: "2. The model, still without materials" },
+      { alt: "First render of the white lemonade cart with a yellow and white striped roof, crates full of lemons, a wooden wheel and a hanging plant, against a dark background.", bijschrift: "3. First render with materials" },
+      { alt: "First render of the counter with a citrus press, a cash register, a jar of straws, cups with lids, loose lemons and a chopping board, against a dark background.", bijschrift: "4. First render of the counter" },
+      { alt: "The full scene in Blender: the cart on a round paved square in a park, with trees, a hedge, a bench, bunting, a chalkboard and the cameras.", bijschrift: "5. The scene built in Blender" },
+      { alt: "Final render of the lemonade cart at an angle in a park, with a bench, a hanging plant, a crate of lemons and a 'fresh squeezed lemonade' chalkboard.", bijschrift: "6. Final render" },
+      { alt: "Final render of the counter in sunlight, with the yellow citrus press, the cash register, straws, cups and a chopping board with half a lemon.", bijschrift: "7. The counter in the final render" },
+      { alt: "Close-up of the wooden crates full of lemons.", bijschrift: "8. Detail: the lemons" },
+      { alt: "Close-up of three cups with a black lid and straw, with a smiling lemon as their logo.", bijschrift: "9. Detail: cups with their own lemon logo" },
     ],
   },
+
 
   "ba-app": {
     lijn: "A new website for Busleyden Atheneum, along with a mobile school app that runs on the Webflow CMS.",
@@ -374,7 +376,6 @@ window.PROJECTS_EN = {
         tekst: "The site was built in Framer and presented during a pitch to a jury.",
       },
     ],
-    links: [{ label: "Visit the site" }],
   },
 
   "licht-en-liefde": {
