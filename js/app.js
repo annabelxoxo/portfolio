@@ -322,6 +322,14 @@
 
     const volgende = PROJECTEN.length > 1 ? PROJECTEN[(i + 1) % PROJECTEN.length] : null;
 
+    // A/B-test: versie B krijgt de nieuwe case-layout met scrolleffect
+    if (window.abVariant === "B") {
+      root.classList.add("case");
+      root.innerHTML = caseLayout(p, { meta, links, video, volgende });
+      scrolIn(root);
+      return;
+    }
+
     root.innerHTML =
       `<a class="terug" href="projecten.html">${esc(T("terug"))}</a>` +
       `<h1>${esc(p.titel)}</h1>` +
@@ -337,22 +345,127 @@
       sectie(T("sectie.resultaat"), p.resultaat ? alineas(p.resultaat) : "") +
       sectie(T("sectie.geleerd"), p.leerpunten && p.leerpunten.length ? `<ul>${p.leerpunten.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "") +
       (volgende ? `<aside class="volgende"><p>${esc(T("volgende"))}</p><ul class="lijst" id="volgende">${rij(volgende)}</ul></aside>` : "");
+  }
 
-    // A/B-test: in versie B komt alles van wazig naar scherp in beeld
-    if (window.abVariant === "B" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const kijker = new IntersectionObserver((items) => {
-        items.filter((item) => item.isIntersecting).forEach((item, nr) => {
-          item.target.style.transitionDelay = `${nr * 90}ms`;
-          item.target.classList.add("ab-zichtbaar");
-          kijker.unobserve(item.target);
-        });
-      }, { rootMargin: "0px 0px -8% 0px" });
-      root.querySelectorAll("h1, .lead, .meta, .cover, .sectie h2, .tekst > *, .prototype, .video, figure").forEach((el) => {
-        el.classList.add("ab-beweeg");
-        kijker.observe(el);
+  /* ---------- Versie B: case-layout ----------
+     Opbouw: label + grote titel, groot beeld, intro met gegevens,
+     "In actie" (prototype, video of presentatie), dan secties met
+     links een label en kop en rechts de tekst. De werkwijze staat in
+     genummerde blokken; van de beelden staan de eerste 3 groot. */
+
+  function caseLayout(p, { meta, links, video, volgende }) {
+    const kop = (kicker, titel, inhoud, id) =>
+      `<section class="case-sectie"${id ? ` id="${id}"` : ""}>` +
+      `<div class="case-head scrol-in"><div><p class="case-kicker">${esc(kicker)}</p><h2>${esc(titel)}</h2></div>` +
+      (inhoud ? `<div class="case-tekst">${inhoud}</div>` : "") +
+      `</div>`;
+
+    const eersteLink = links[0];
+    const knoppen =
+      links.map((l) => `<a class="knop" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("") +
+      ((p.aanpak || []).length ? `<a class="knop knop-licht" href="#werkwijze">${esc(T("case.proces"))}</a>` : "");
+
+    // 1. Titel, beeld en intro
+    let html =
+      `<a class="terug" href="projecten.html">${esc(T("terug"))}</a>` +
+      `<header class="case-kop scrol-in"><p class="case-kicker">${esc([p.context, ...(p.categorie || [])].filter(Boolean).join(" / "))}</p><h1>${esc(p.titel)}</h1></header>` +
+      `<figure class="case-beeld case-held scrol-in">${cover(p, false)}` +
+      `<figcaption><span>${esc((p.categorie || []).join(" · "))}</span>` +
+      (eersteLink ? `<a href="${esc(eersteLink.url)}" target="_blank" rel="noopener">${esc(eersteLink.label)} ↗</a>` : p.jaar ? `<span>${esc(p.jaar)}</span>` : "") +
+      `</figcaption></figure>` +
+      `<div class="case-intro scrol-in"><div><p class="case-lead">${esc(p.lijn)}</p>${knoppen ? `<div class="knoppen">${knoppen}</div>` : ""}</div>` +
+      (meta.length ? `<dl class="case-feiten">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") +
+      `</div>`;
+
+    // 2. In actie: prototype, video en/of presentatie groot in beeld
+    const demo = [];
+    if (p.prototype) {
+      const app = p.prototypeSoort !== "website";
+      demo.push({
+        kop: T("case.h.prototype"),
+        html: `<div class="case-demo ${app ? "case-demo-app" : "case-demo-site"}"><iframe src="${esc(p.prototype)}" title="${esc(T("prototype.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div>`,
       });
     }
+    if (video) demo.push({ kop: T("case.h.video"), html: `<div class="case-demo">${video}</div>` });
+    if (p.presentatie) {
+      demo.push({
+        kop: T("case.h.presentatie"),
+        html: `<div class="case-demo presentatie"><iframe src="${esc(p.presentatie)}" title="${esc(T("presentatie.titel", p.titel))}" loading="lazy" allowfullscreen></iframe></div>`,
+      });
+    }
+    demo.forEach((d) => {
+      html += kop(T("case.k.actie"), d.kop, "") + `<div class="scrol-in">${d.html}</div></section>`;
+    });
 
+    // 3. Opdracht
+    if (p.opdracht) html += kop(T("case.k.opdracht"), T("case.h.opdracht"), alineas(p.opdracht)) + `</section>`;
+
+    // 4. Werkwijze in genummerde blokken
+    const stappen = p.aanpak || [];
+    if (stappen.length) {
+      const kolommen = stappen.length % 3 === 0 || stappen.length > 4 ? 3 : 2;
+      html +=
+        kop(T("case.k.werkwijze"), T("case.h.werkwijze"), "", "werkwijze") +
+        `<ol class="case-stappen case-stappen-${kolommen}">` +
+        stappen
+          .map((s, n) => `<li class="scrol-in${n === stappen.length - 1 && stappen.length % kolommen ? ` breed-${kolommen - (stappen.length % kolommen) + 1}` : ""}"><span>${String(n + 1).padStart(2, "0")}</span><h3>${esc(s.titel)}</h3><p>${esc(s.tekst)}</p></li>`)
+          .join("") +
+        `</ol></section>`;
+    }
+
+    // 5. Beelden: de eerste 3 groot, de rest achter een knop
+    const beelden = p.beelden || [];
+    if (beelden.length) {
+      const figuur = (b, groot) =>
+        `<figure class="case-beeld${groot ? " scrol-in" : ""}"><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy">` +
+        (groot ? `<figcaption><span>${esc(b.bijschrift || T("case.beeld"))}</span><span aria-hidden="true">${esc(T("case.groter"))}</span></figcaption>` : b.bijschrift ? `<figcaption>${esc(b.bijschrift)}</figcaption>` : "") +
+        `</figure>`;
+      const groot = beelden.slice(0, 3);
+      const rest = beelden.slice(3);
+      html +=
+        kop(T("case.k.beelden"), T("case.h.beelden"), "") +
+        `<div class="media case-beelden">${groot.map((b) => figuur(b, true)).join("")}</div>` +
+        (rest.length
+          ? `<details class="case-meer scrol-in"><summary>${esc(T("case.alle", rest.length))}</summary><div class="media case-raster">${rest.map((b) => figuur(b, false)).join("")}</div></details>`
+          : "") +
+        `</section>`;
+    }
+
+    // 6. Resultaat en leerpunten
+    if (p.resultaat) {
+      const link = eersteLink ? `<p><a class="case-link" href="${esc(eersteLink.url)}" target="_blank" rel="noopener">${esc(eersteLink.label)} →</a></p>` : "";
+      html += kop(T("case.k.resultaat"), T("case.h.resultaat"), alineas(p.resultaat) + link) + `</section>`;
+    }
+    if (p.leerpunten && p.leerpunten.length) {
+      html += kop(T("case.k.geleerd"), T("case.h.geleerd"), `<ul>${p.leerpunten.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`) + `</section>`;
+    }
+
+    if (volgende) html += `<aside class="volgende scrol-in"><p>${esc(T("volgende"))}</p><ul class="lijst" id="volgende">${rij(volgende)}</ul></aside>`;
+    return html;
+  }
+
+  // Scrolleffect van versie B: blokken schuiven mee omhoog in beeld terwijl je scrolt.
+  // Browsers met scroll-gestuurde animaties (CSS animation-timeline) doen dat volledig
+  // in CSS; andere browsers krijgen een korte inschuif-animatie zodra het blok in beeld komt.
+  function scrolIn(root) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (CSS.supports && CSS.supports("animation-timeline: view()")) {
+      root.classList.add("scrol-css");
+      return;
+    }
+    if (!("IntersectionObserver" in window)) return;
+    root.classList.add("scrol-js");
+    const kijker = new IntersectionObserver(
+      (items) => {
+        items.forEach((item) => {
+          if (!item.isIntersecting) return;
+          item.target.classList.add("in-beeld");
+          kijker.unobserve(item.target);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px" }
+    );
+    root.querySelectorAll(".scrol-in").forEach((el) => kijker.observe(el));
   }
 
   /* ---------- Over mij ---------- */
@@ -415,7 +528,7 @@
   /* ---------- Afbeeldingen vergroten ---------- */
 
   function vergroten() {
-    const beelden = document.querySelectorAll(".media img, .cover img, .over-foto, .persoon-blok img, .hero-foto");
+    const beelden = document.querySelectorAll(".media img, .cover img, .case-held img, .over-foto, .persoon-blok img, .hero-foto");
     if (!beelden.length) return;
 
     const doos = document.createElement("dialog");
