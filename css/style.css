@@ -577,6 +577,74 @@ body[data-pagina="home"] .kop {
   }
 }
 
+/* ---------- Tijdelijk: 2026 Wrapped op de startpagina ---------- */
+
+.wrapped {
+  background: var(--geel);
+  overflow: hidden;
+}
+.wrapped > .wrap {
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(3rem, 6vw, 4.5rem);
+}
+.wrapped h2 {
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  font: 600 clamp(4rem, 13vw, 10rem) / 0.86 var(--kop);
+  letter-spacing: -0.055em;
+}
+.wrapped dl {
+  margin: 0;
+}
+.wrapped dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 0.4rem 2rem;
+  align-items: center;
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+  border-top: 2px solid var(--inkt);
+}
+.wrapped dt {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+}
+.wrapped dd {
+  margin: 0;
+  font: 500 clamp(1.35rem, 3vw, 2.4rem) / 1.15 var(--kop);
+  letter-spacing: -0.035em;
+}
+.wrapped mark {
+  padding: 0 0.06em;
+  background: var(--inkt);
+  color: var(--papier);
+}
+.wrapped-slot {
+  background: var(--inkt);
+  color: var(--papier);
+}
+.wrapped-slot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  font: 500 clamp(1.05rem, 2vw, 1.6rem) / 1.2 var(--kop);
+  letter-spacing: -0.02em;
+}
+.wrapped-slot p {
+  margin: 0;
+}
+.wrapped-slot span {
+  color: var(--geel);
+}
+@media (max-width: 600px) {
+  .wrapped dl > div {
+    grid-template-columns: 1fr;
+  }
+  .wrapped dt {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
 /* ---------- Duo-blok (label links, tekst rechts) ---------- */
 
 .duo {

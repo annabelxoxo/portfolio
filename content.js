@@ -47,6 +47,25 @@ window.SITE = {
   // Leeg laten ("") = geen pop-up en geen knop "Nieuwsbrief" in de voet.
   nieuwsbrief: "https://assets.mailerlite.com/jsonp/2723106/forms/208137187234940089/subscribe",
 
+  // Tijdelijk blok "2026 Wrapped" op de startpagina.
+  // Het verdwijnt vanzelf vanaf de datum bij 'tot' (die dag zelf staat het er niet meer).
+  // nadruk = het stukje tekst dat in een zwart blokje komt.
+  wrapped: {
+    tot: "2027-01-03",
+    kop: "2026\nWrapped",
+    rijen: [
+      { label: "Topduo", tekst: "Design en code. Ik weiger te kiezen." },
+      { label: "Topprestatie", tekst: "DNS-records. Ik heb gewonnen." },
+      { label: "Kleur van het jaar", tekst: "Geel. Alweer." },
+      { label: "Op repeat", tekst: "“Waarom werkt dit niet?”" },
+      { label: "Langste relatie", tekst: "Ik en mijn 86 open tabbladen" },
+      { label: "Plottwist", tekst: "Eén Hoofdletter die mijn analytics drie dagen platlegde", nadruk: "H" },
+      { label: "Trouwste publiek", tekst: "Mijn mama, op al mijn testmails" },
+      { label: "Seizoensfinale", tekst: "Mijn portfolio, live op mijn eigen domein" },
+    ],
+    slot: "Hallo 2027, wees een beetje lief!",
+  },
+
   over: {
     foto: "assets/annabel-over-mij.jpg", // laat leeg ("") als je geen foto wil
     fotoAlt: "Annabel lachend buiten in de zon",
@@ -361,6 +380,8 @@ window.PROJECTS = [
     kleur: "geel",
     patroon: "strepen",
     cover: "assets/projecten/foodcart-render.jpg",
+    video: "assets/projecten/foodcart-rondgang.mp4",
+    videoPoster: "assets/projecten/foodcart-rondgang-poster.jpg",
     coverAlt: "Finale render van de lemonade-kar recht van voren in een park: een witte kar met een geel-wit gestreept dak, bakken vol citroenen, een houten wiel, vlaggetjes en lichtjes, een bankje en een krijtbord 'fresh squeezed lemonade'.",
     opdracht:
       "Voor deze opdracht moest ik een eigen foodcart ontwerpen en uitwerken in 3D. Ik begon dus niet vanuit een bestaand model, maar moest zelf nadenken over de vorm, stijl en uitstraling van de cart.\n\nDe uitdaging zat voor mij vooral in het combineren van het technische 3D-werk met de visuele kant. Het model moest kloppen, maar de uiteindelijke render moest ook een duidelijke sfeer en eigen uitstraling hebben.",

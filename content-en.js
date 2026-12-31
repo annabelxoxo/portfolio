@@ -20,6 +20,19 @@ window.SITE_EN = {
   beschrijving:
     "Portfolio of Annabel, Digital Experience Design student in Mechelen. Websites, apps, Unity and 3D, data visualisation and more.",
 
+  wrapped: {
+    rijen: [
+      { label: "Top duo", tekst: "Design and code. I refuse to choose." },
+      { label: "Top achievement", tekst: "DNS records. I won." },
+      { label: "Colour of the year", tekst: "Yellow. Again." },
+      { label: "On repeat", tekst: "“Why isn't this working?”" },
+      { label: "Longest relationship", tekst: "Me and my 86 open tabs" },
+      { label: "Plot twist", tekst: "One Capital letter that took my analytics down for three days", nadruk: "C" },
+      { label: "Most loyal audience", tekst: "My mum, on all my test emails" },
+      { label: "Season finale", tekst: "My portfolio, live on my own domain" },
+    ],
+    slot: "Hello 2027, please be kind!",
+  },
   over: {
     fotoAlt: "Annabel laughing outside in the sun",
     tekst: [

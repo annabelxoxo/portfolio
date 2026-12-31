@@ -201,6 +201,26 @@
     const lijst = $("#uitgelicht");
     lijst.innerHTML = PROJECTEN.filter((p) => p.uitgelicht).map(rij).join("");
     zet("#over-tekst", S.over.tekst[0]);
+    wrapped();
+  }
+
+  // Tijdelijk blok "Wrapped" (zie 'wrapped' in content.js). Na de datum bij 'tot' blijft het verborgen.
+  function wrapped() {
+    const w = S.wrapped;
+    const doos = $("#wrapped");
+    if (!doos || !w || !w.rijen || new Date() >= new Date(w.tot + "T00:00:00")) return;
+    const metNadruk = (r) => {
+      const t = esc(r.tekst);
+      return r.nadruk ? t.replace(esc(r.nadruk), `<mark>${esc(r.nadruk)}</mark>`) : t;
+    };
+    const domein = location.hostname && !/^(localhost|127\.)/.test(location.hostname) ? location.hostname.replace(/^www\./, "") : "annabelsmeulders.be";
+    doos.innerHTML =
+      `<div class="wrap">` +
+      `<h2 id="wrapped-kop">${esc(w.kop).replace("\n", "<br>")}</h2>` +
+      `<dl>${w.rijen.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${metNadruk(r)}</dd></div>`).join("")}</dl>` +
+      `</div>` +
+      `<div class="wrapped-slot"><div class="wrap"><p>${esc(w.slot)}</p><span>${esc(domein)}</span></div></div>`;
+    doos.hidden = false;
   }
 
   /* ---------- Alle projecten met filter ---------- */
@@ -410,7 +430,7 @@
      krijgen de blokken de klasse scrol-in al bij het opbouwen. */
 
   const SCROL = [
-    ".werk-heading", ".lijst > li", ".duo > *",
+    ".werk-heading", ".lijst > li", ".duo > *", ".wrapped h2", ".wrapped dl > div",
     ".paginakop h1", ".filters", ".klein h2", ".klein-lijst > li",
     ".over-foto", "#over-tekst > p", ".groep", ".persoon > h2", ".persoon-intro", ".persoon-blok",
     ".contact-pagina > *",
